@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nereu Vieira Jr | Suporte N3 & Desenvolvedor Vibe Coding
 
-## Getting Started
+> Especialista em TI com mais de 10 anos de experiência em infraestrutura crítica, redes e automação inteligente. Pioneiro na metodologia **Vibe Coding** utilizando IA para elevar a produtividade e robustez sistêmica.
 
-First, run the development server:
+[![Website](https://img.shields.io/badge/Website-nereujr.com.br-blue?style=for-the-badge&logo=google-chrome&logoColor=white)](https://www.nereujr.com.br)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Perfil-blue?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/nereuvjr/)
+[![Stack](https://img.shields.io/badge/Stack-Next.js%20|%20Python%20|%20Proxmox-orange?style=for-the-badge)](https://github.com/nereuvjr)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚀 Perfil Profissional
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Especialista em resolver complexidades técnicas em ambientes de missão crítica. Minha atuação une a precisão da **Infraestrutura N3** com a agilidade do **Desenvolvimento Moderno (Vibe Coding)**.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Infraestrutura & Redes:** 10+ anos em suporte N3, administração de servidores (Linux/Windows), Virtualização com Proxmox e soluções de Alta Disponibilidade.
+- **Vibe Coding & IA:** Especialista em utilizar LLMs e agentes de IA para acelerar o ciclo de desenvolvimento, automação de tarefas e análise de dados.
+- **Full Stack Development:** Expertise em Python (Backend/Automação) e Next.js (Frontend/UI de alto desempenho).
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 🛠️ Stack Tecnológica
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Este projeto (Currículo Digital) foi construído com:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Frontend:** [Next.js 16](https://nextjs.org/) (App Router), React 19, TypeScript.
+- **Estilização:** Tailwind CSS v4.
+- **Ícones:** Lucide React.
+- **Analytics:** Implementado via Google Analytics 4 (GA4).
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📦 Infraestrutura & Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Virtualização:** Proxmox VE.
+- **Content Delivery:** Vercel / Cloudflare.
+- **Metodologia:** CI/CD focado em automação total do workflow.
+
+---
+
+## 📈 Analytics
+
+O projeto está configurado com **GA4** (`G-0SCY54SM2S`) para monitoramento de acessos e engajamento, permitindo otimização contínua baseada em dados reais de conversão e leitura.
+
+---
+
+## 📧 Contato
+
+- **Site:** [nereujr.com.br](https://www.nereujr.com.br)
+- **E-mail:** [Seu Email Aqui] *(Ajuste conforme necessário)*
+
+---
+
+*Desenvolvido com foco em alta performance e design premium.*
