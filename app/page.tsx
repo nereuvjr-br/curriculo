@@ -6,6 +6,31 @@ export default function Home() {
   return (
     <main className="relative min-h-screen selection:bg-blue-500/30">
       
+      {/* JSON-LD Structured Data for Person/Resume */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "Nereu Vieira Jr",
+            "jobTitle": "Especialista em TI, Suporte N3 e Desenvolvedor Vibe Coding",
+            "url": "https://www.nereujr.com.br",
+            "sameAs": [
+              "https://www.linkedin.com/in/nereuvieirajr",
+              "https://github.com/nereuvieirajr"
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Campina Grande",
+              "addressRegion": "PB",
+              "addressCountry": "BR"
+            },
+            "description": "Especialista em infraestrutura crítica com mais de uma década de experiência e pioneiro em Vibe Coding com IA."
+          })
+        }}
+      />
+
       {/* ========================================== */}
       {/* DEDICATED PRINT LAYOUT (PDF ONLY)         */}
       {/* ========================================== */}

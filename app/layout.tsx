@@ -13,9 +13,39 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Nereu Vieira Jr – Especialista em TI | Suporte N3 | Dev Vibe Coding",
+  title: "Nereu Vieira Jr | Suporte N3 & Desenvolvedor Vibe Coding",
   description:
-    "Especialista em TI nível 3, Redes e Infraestrutura. Desenvolvedor Full Stack (Python/Next.js) e especialista em IA e Dashboards para Cartórios. Atuando em Campina Grande, PB.",
+    "Especialista em TI com 10+ anos de experiência em infraestrutura, redes e suporte N3. Pioneiro em Vibe Coding com IA para automação e alta disponibilidade em ambientes críticos.",
+  keywords: [
+    "Nereu Vieira Jr",
+    "Suporte N3",
+    "Vibe Coding",
+    "Especialista em TI",
+    "Infraestrutura de Redes",
+    "Proxmox",
+    "Alta Disponibilidade",
+    "IA Generativa",
+    "Desenvolvedor Python Next.js",
+    "Open Source Estratégico"
+  ],
+  authors: [{ name: "Nereu Vieira Jr", url: "https://www.nereujr.com.br" }],
+  openGraph: {
+    title: "Nereu Vieira Jr | Suporte N3 & Desenvolvedor Vibe Coding",
+    description: "Especialista em TI e Infraestrutura de Missão Crítica. 10+ anos resolvendo complexidade técnica com precisão executiva.",
+    url: "https://www.nereujr.com.br",
+    siteName: "Nereu Jr Resume",
+    locale: "pt_BR",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Nereu Vieira Jr | Suporte N3 & Desenvolvedor Vibe Coding",
+    description: "Especialista em Infraestrutura e Vibe Coding com IA.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  }
 };
 
 export default function RootLayout({
