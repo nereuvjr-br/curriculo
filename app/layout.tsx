@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Nereu Lacerda Junior – Auxiliar de TI | Suporte, Infraestrutura e Redes",
+  title: "Nereu Vieira Jr – Especialista em TI | Suporte N3 | Dev Vibe Coding",
   description:
-    "Especialista em TI com mais de 10 anos de experiência em suporte técnico, administração de redes e infraestrutura de servidores. Baseado em Campina Grande, PB.",
+    "Especialista em TI nível 3, Redes e Infraestrutura. Desenvolvedor Full Stack (Python/Next.js) e especialista em IA e Dashboards para Cartórios. Atuando em Campina Grande, PB.",
 };
 
 export default function RootLayout({
