@@ -45,7 +45,7 @@ export default function Home() {
             <div className="text-sm font-medium leading-tight">
               <p>Campina Grande, PB</p>
               <p>(83) 98658-3508</p>
-              <p>nnvljr86@gmail.com</p>
+              <p>contato@nereujr.com.br</p>
               <p>linkedin.com/in/nereu-vieira-jr-b8680538a</p>
               <p>github.com/nereuvjr-br</p>
               <p className="font-bold underline mt-1">nereujr.com.br</p>
@@ -228,9 +228,9 @@ export default function Home() {
                 <MapPin size={18} className="text-blue-500" />
                 Campina Grande, PB
               </span>
-              <a href="mailto:nnvljr86@gmail.com" className="flex items-center gap-2 hover:text-white transition-colors group">
+              <a href="mailto:contato@nereujr.com.br" className="flex items-center gap-2 hover:text-white transition-colors group">
                 <Mail size={18} className="text-blue-500 group-hover:scale-110 transition-transform" />
-                nnvljr86@gmail.com
+                contato@nereujr.com.br
               </a>
               <a href="tel:+5583986583508" className="flex items-center gap-2 hover:text-white transition-colors group">
                 <Phone size={18} className="text-blue-500 group-hover:scale-110 transition-transform" />

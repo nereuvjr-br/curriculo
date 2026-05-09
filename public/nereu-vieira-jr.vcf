@@ -1,0 +1,13 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Vieira Jr.;Nereu;;;
+FN:Nereu Vieira Jr.
+TITLE:Suporte N3 e Dev Vibe Coding
+TEL;TYPE=CELL,VOICE:+5583986583508
+EMAIL;TYPE=WORK,INTERNET:contato@nereujr.com.br
+URL:https://www.nereujr.com.br
+ADR;TYPE=WORK:;;;Campina Grande;PB;;Brasil
+NOTE:Especialista em Infraestrutura, Redes, Alta Disponibilidade e Vibe Coding
+URL;TYPE=LinkedIn:https://www.linkedin.com/in/nereu-vieira-jr-b8680538a/
+URL;TYPE=GitHub:https://github.com/nereuvjr-br
+END:VCARD
