@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Mail, Phone, MapPin, MessageCircle, Server, Shield, Code, Wrench, Star, Brain, Bot, Cloud, ExternalLink, ShoppingBag } from "lucide-react";
+import { Mail, Phone, MapPin, MessageCircle, Server, Code, Cloud, ExternalLink, ShoppingBag } from "lucide-react";
 import { experiences, featuredProject, professionalSummary, profile } from "./data";
 import { PrintButton } from "./print-button";
 
@@ -110,13 +110,10 @@ export default function Home() {
             <section>
               <h2 className="text-lg font-black uppercase border-b-2 border-black mb-3">Competências</h2>
               <ul className="text-sm space-y-2">
-                <li><strong>Engenharia de Dados & SQL:</strong> Python, Modelagem de dados relacionais, consultas complexas, BigQuery e ETL.</li>
-                <li><strong>Automação Low-Code/No-Code:</strong> Make (Integromat), Google Apps Script e n8n.</li>
-                <li><strong>Visualização de Dados:</strong> Desenvolvimento de dashboards integrados a bases em tempo real.</li>
-                <li><strong>Gestão de Processos:</strong> Mapeamento de fluxos, melhorias sistêmicas (Foco em ROI e escalabilidade).</li>
-                <li><strong>Inteligência Artificial:</strong> Engenharia de prompt, APIs de LLMs, modelos preditivos e NLP.</li>
-                <li><strong>Machine Learning & IA Analítica:</strong> Python, Modelos preditivos, rotulação de datasets e NLP.</li>
-                <li><strong>Infraestrutura e Redes:</strong> Proxmox, Cloud, pfSense, VPNs (WireGuard), Backup e Alta Disponibilidade.</li>
+                <li><strong>Desenvolvimento Full Stack:</strong> Next.js, React, TypeScript, Python, APIs e interfaces responsivas.</li>
+                <li><strong>Produtos SaaS:</strong> Autenticação, multi-tenancy, assinaturas, checkout, analytics e painéis administrativos.</li>
+                <li><strong>Infraestrutura e Redes:</strong> Linux, Windows Server, Proxmox, pfSense, VPNs, backups e alta disponibilidade.</li>
+                <li><strong>Integrações e Dados:</strong> Supabase, PostgreSQL, Prisma, Redis, Efí Bank, Melhor Envio e Cloudflare.</li>
               </ul>
             </section>
 
@@ -279,16 +276,11 @@ export default function Home() {
               <span className="w-8 h-px bg-blue-500/50"></span>
               Competências Técnicas
             </h2>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <SkillCard icon={<Server size={22} />} title="Engenharia de Dados & SQL" items={["Python", "SQL", "ETL"]} description="Modelagem de dados relacionais, consultas complexas em SQL, integração com BigQuery e automação com Python." />
-              <SkillCard icon={<Brain size={22} />} title="Machine Learning" items={["Python", "Modelos", "NLP"]} description="Uso de Python para desenvolvimento de modelos preditivos, processamento de linguagem natural e rotulação de datasets." />
-              <SkillCard icon={<Bot size={22} />} title="Agentes & LLMs" items={["OpenAI", "Gemini", "Pipelines"]} description="Implementação de pipelines cognitivos e agentes de IA para orquestração de fluxos de negócio." />
-              <SkillCard icon={<Wrench size={22} />} title="Low-Code/No-Code" items={["Make", "Apps Script", "n8n"]} description="Experiência em automação de fluxos com Make (Integromat), Google Apps Script e n8n." />
-              <SkillCard icon={<Code size={22} />} title="Desenvolvimento Web" items={["Next.js", "TypeScript", "APIs"]} description="Desenvolvimento de aplicações, painéis administrativos e integrações web voltadas às necessidades do negócio." />
-              <SkillCard icon={<Star size={22} />} title="Gestão de Processos" items={["Mapeamento", "Melhorias Sistêmicas"]} description="Mapeamento de fluxos operacionais, identificação de gargalos e implementação de melhorias sistêmicas." />
-              <SkillCard icon={<Shield size={22} />} title="Inteligência Artificial" items={["Prompt Eng.", "APIs LLM", "Automação"]} description="Integração de modelos de linguagem e recursos de IA em aplicações e fluxos de trabalho." />
-              <SkillCard icon={<Cloud size={22} />} title="Cloud & MLOps" items={["Deploy", "Nuvem", "Pipelines"]} description="Implantação contínua de aplicações baseadas em Inteligência Artificial em ambientes de nuvem." />
-              <SkillCard icon={<Server size={22} />} title="Infraestrutura e Redes" items={["Proxmox", "Cloud", "VPNs"]} description="Virtualização, nuvem, segurança perimetral (pfSense) e Disaster Recovery avançado." />
+            <div className="grid md:grid-cols-2 gap-6">
+              <SkillCard icon={<Code size={22} />} title="Desenvolvimento Full Stack" items={["Next.js", "React", "TypeScript", "Python", "APIs"]} description="Aplicações web, interfaces responsivas, backends, integrações e automação de processos." />
+              <SkillCard icon={<ShoppingBag size={22} />} title="Produtos SaaS" items={["Multi-tenant", "Assinaturas", "Checkout", "Analytics"]} description="Autenticação, gestão de planos, jornadas de compra e painéis administrativos para plataformas SaaS." />
+              <SkillCard icon={<Server size={22} />} title="Infraestrutura e Redes" items={["Linux", "Windows", "Proxmox", "pfSense", "VPNs"]} description="Administração de servidores, virtualização, segurança, backups e continuidade de ambientes críticos." />
+              <SkillCard icon={<Cloud size={22} />} title="Integrações e Dados" items={["Supabase", "PostgreSQL", "Prisma", "Redis", "Cloudflare"]} description="Modelagem de dados e integrações com pagamentos, frete, APIs externas e serviços de infraestrutura." />
             </div>
           </section>
 

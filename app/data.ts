@@ -13,19 +13,21 @@ export const profile = {
 } as const;
 
 export const professionalSummary =
-  "Especialista em TI com mais de 10 anos de experiência em suporte N3, infraestrutura, redes e desenvolvimento de soluções. Atuo na administração de servidores Linux e Windows, virtualização, segurança, backups, alta disponibilidade, integrações entre sistemas e automação de processos. Meu foco é manter operações críticas estáveis e transformar necessidades do negócio em soluções técnicas claras, seguras e eficientes.";
+  "Especialista em TI e Desenvolvedor Full Stack com mais de 10 anos de experiência em suporte N3, infraestrutura e redes. Atualmente desenvolvo a LinkVitrini, uma plataforma SaaS com páginas públicas, dashboard, checkout, pagamentos, frete e analytics. Minha experiência combina operação de ambientes críticos com desenvolvimento de soluções web, integrações via API e automação de processos.";
 
 export const featuredProject = {
   name: "LinkVitrini",
   url: "https://linkvitrini.com.br",
   role: "Desenvolvedor Full Stack",
   description:
-    "Plataforma SaaS para criação de vitrines digitais e páginas de produto focadas em conversão, com checkout integrado, gestão de assinaturas e operação multi-tenant.",
+    "Plataforma SaaS para lojistas criarem vitrines digitais, divulgarem produtos e realizarem vendas por páginas otimizadas para dispositivos móveis.",
   highlights: [
-    "Desenvolvimento da aplicação com Next.js, React, TypeScript, Tailwind CSS, Supabase e Prisma.",
-    "Integração de pagamentos Pix e cartão com a Efí Bank e automação de fretes com o Melhor Envio.",
-    "Implementação de domínios personalizados com Cloudflare for SaaS, cache Redis e páginas públicas com ISR.",
-    "Construção de analytics, pixels de marketing, painel administrativo, internacionalização e controles de compliance.",
+    "Desenvolvo a aplicação completa: páginas públicas, dashboard do lojista, checkout e painel administrativo.",
+    "Projeto fluxos mobile-first para criação de vitrines, cadastro de ofertas e finalização de compras.",
+    "Integro pagamentos Pix e cartão pela Efí Bank, incluindo webhooks, conciliação e gestão de cobranças.",
+    "Implementei cotação de frete, geração de etiquetas e rastreamento com o Melhor Envio.",
+    "Desenvolvi suporte a domínios personalizados com Cloudflare for SaaS e páginas públicas com cache e ISR.",
+    "Estruturei analytics de visualizações, cliques, compartilhamentos e conversão, além de internacionalização da plataforma.",
   ],
 } as const;
 
