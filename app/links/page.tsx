@@ -25,7 +25,7 @@ export default function LinksPage() {
       title: "Currículo",
       url: "/",
       icon: <FileText size={24} />,
-      description: "Acesse meu currículo completo",
+      description: "Acesse o currículo profissional completo",
       primary: false,
     },
     {
@@ -33,7 +33,7 @@ export default function LinksPage() {
       url: "/projetos/linkvitrini",
       icon: <ShoppingBag size={24} />,
       description: "Arquitetura e desenvolvimento da plataforma SaaS",
-      primary: false,
+      primary: true,
     },
     {
       title: "WhatsApp",

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.nereujr.com.br"),
   title: "Nereu Vieira Jr | Suporte N3 & Desenvolvedor",
   description:
-    "Especialista em TI com mais de 10 anos de experiência em suporte N3, infraestrutura, redes, servidores, automação e desenvolvimento de soluções.",
+    "Especialista em TI e Desenvolvedor Full Stack da LinkVitrini, com mais de 10 anos de experiência em suporte N3, infraestrutura, redes e soluções SaaS.",
   keywords: [
     "Nereu Vieira Jr",
     "Suporte N3",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     title: "Nereu Vieira Jr | Suporte N3 & Desenvolvedor",
-    description: "Especialista em TI e Infraestrutura de Missão Crítica. 10+ anos resolvendo complexidade técnica com precisão executiva.",
+    description: "Desenvolvedor Full Stack da LinkVitrini e especialista em TI, infraestrutura e suporte N3.",
     url: "https://www.nereujr.com.br",
     siteName: "Nereu Jr Resume",
     locale: "pt_BR",

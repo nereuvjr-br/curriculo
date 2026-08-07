@@ -179,6 +179,18 @@ export default function Home() {
             <p className="text-lg md:text-xl text-blue-400 font-semibold mb-8 max-w-2xl mx-auto uppercase tracking-wide">
               Suporte N3 e Desenvolvedor de Soluções
             </p>
+
+            <Link href="/projetos/linkvitrini" className="group mb-8 flex w-full max-w-xl items-center gap-4 rounded-2xl border border-blue-500/30 bg-blue-500/10 p-4 text-left transition-all hover:-translate-y-0.5 hover:border-blue-400/60 hover:bg-blue-500/15">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-500 text-black">
+                <ShoppingBag size={24} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[10px] font-black uppercase tracking-[0.18em] text-blue-400">Projeto em destaque</span>
+                <strong className="block text-lg text-white">LinkVitrini · Plataforma SaaS</strong>
+                <span className="block text-xs text-gray-400">Conheça a arquitetura e o trabalho Full Stack</span>
+              </span>
+              <span className="text-xl text-blue-400 transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+            </Link>
             
             <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-400 mb-10">
               <span className="flex items-center gap-2">
@@ -196,7 +208,7 @@ export default function Home() {
             </div>
 
             <p className="text-xs text-gray-500 mb-8 italic max-w-md mx-auto text-center opacity-70">
-              * Preferência por contato via WhatsApp (não atendo ligações convencionais devido ao grande volume de spam).
+              * Canal preferencial de contato: WhatsApp. Ligações convencionais podem não ser atendidas devido ao volume de spam.
             </p>
             
             <div className="flex flex-wrap justify-center items-center gap-4">
@@ -238,7 +250,7 @@ export default function Home() {
           <section className="animate-reveal stagger-2">
             <h2 className="text-fluid-h2 font-bold text-white mb-8 flex items-center gap-3">
               <span className="w-8 h-px bg-blue-500/50"></span>
-              Projeto Atual
+              Projeto em Destaque
             </h2>
             <article className="glass glass-hover rounded-3xl border border-blue-500/20 p-8 md:p-10 relative overflow-hidden">
               <div className="relative z-10">
@@ -341,7 +353,7 @@ export default function Home() {
                   className="w-20 h-20 opacity-80 group-hover:opacity-100 transition-opacity relative z-10"
                 />
               </div>
-              <p className="text-[10px] uppercase tracking-[0.2em] font-black text-blue-500/50 group-hover:text-blue-400 transition-colors">Visite meu Portfólio</p>
+              <p className="text-[10px] uppercase tracking-[0.2em] font-black text-blue-500/50 group-hover:text-blue-400 transition-colors">Acesse o portfólio</p>
             </div>
             <p>© {new Date().getFullYear()} Nereu Vieira Jr</p>
           </div>

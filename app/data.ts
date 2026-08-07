@@ -13,7 +13,7 @@ export const profile = {
 } as const;
 
 export const professionalSummary =
-  "Especialista em TI e Desenvolvedor Full Stack com mais de 10 anos de experiência em suporte N3, infraestrutura e redes. Atualmente desenvolvo a LinkVitrini, uma plataforma SaaS com páginas públicas, dashboard, checkout, pagamentos, frete e analytics. Minha experiência combina operação de ambientes críticos com desenvolvimento de soluções web, integrações via API e automação de processos.";
+  "Especialista em TI e Desenvolvedor Full Stack com mais de 10 anos de experiência em suporte N3, infraestrutura e redes. Atuação atual no desenvolvimento da LinkVitrini, plataforma SaaS com páginas públicas, dashboard, checkout, pagamentos, frete e analytics. Experiência que combina operação de ambientes críticos, desenvolvimento de soluções web, integrações via API e automação de processos.";
 
 export const featuredProject = {
   name: "LinkVitrini",
@@ -22,14 +22,14 @@ export const featuredProject = {
   description:
     "Plataforma SaaS para lojistas criarem vitrines digitais, divulgarem produtos e realizarem vendas por páginas otimizadas para dispositivos móveis.",
   summaryHighlights: [
-    "Desenvolvo a aplicação completa: páginas públicas, dashboard do lojista, checkout e painel administrativo.",
-    "Estruturei páginas públicas com ISR e interfaces mobile-first para criação de ofertas e finalização de compras.",
-    "Modelei a operação multi-tenant com usuários, workspaces, ofertas, pedidos, pagamentos e assinaturas.",
-    "Integrei Pix e cartão pela Efí Bank, com webhooks, atualização de status e conciliação de cobranças.",
-    "Integrei o Melhor Envio para cotação de frete, compra de etiquetas e rastreamento.",
-    "Implementei domínios personalizados com Cloudflare for SaaS e buffer de analytics em Redis.",
-    "Desenvolvi métricas de visualizações, cliques, compartilhamentos e CTR para o dashboard.",
-    "Implementei internacionalização independente para vitrines públicas e painel administrativo.",
+    "Desenvolvimento da aplicação completa: páginas públicas, dashboard do lojista, checkout e painel administrativo.",
+    "Estruturação de páginas públicas com ISR e interfaces mobile-first para criação de ofertas e finalização de compras.",
+    "Modelagem da operação multi-tenant com usuários, workspaces, ofertas, pedidos, pagamentos e assinaturas.",
+    "Integração de Pix e cartão pela Efí Bank, com webhooks, atualização de status e conciliação de cobranças.",
+    "Integração com o Melhor Envio para cotação de frete, compra de etiquetas e rastreamento.",
+    "Implementação de domínios personalizados com Cloudflare for SaaS e buffer de analytics em Redis.",
+    "Desenvolvimento de métricas de visualizações, cliques, compartilhamentos e CTR para o dashboard.",
+    "Implementação de internacionalização independente para vitrines públicas e painel administrativo.",
   ],
   printHighlights: [
     "Aplicação full stack com páginas públicas, dashboard, checkout e painel administrativo.",
@@ -42,49 +42,49 @@ export const featuredProject = {
     {
       title: "Arquitetura e frontend",
       items: [
-        "Desenvolvo a aplicação com Next.js 16, React 19 e TypeScript, utilizando App Router e Server Components.",
-        "Estruturei páginas públicas com ISR para entregar carregamento rápido e reduzir consultas repetidas à aplicação.",
-        "Desenvolvi interfaces responsivas para dashboard, criação de ofertas, checkout e painel administrativo.",
-        "Implementei internacionalização própria, separando o idioma da vitrine do idioma do painel administrativo.",
+        "Desenvolvimento da aplicação com Next.js 16, React 19 e TypeScript, utilizando App Router e Server Components.",
+        "Estruturação de páginas públicas com ISR para carregamento rápido e redução de consultas repetidas à aplicação.",
+        "Criação de interfaces responsivas para dashboard, cadastro de ofertas, checkout e painel administrativo.",
+        "Implementação de internacionalização própria, com separação entre o idioma da vitrine e o idioma do painel administrativo.",
       ],
     },
     {
       title: "Backend e dados",
       items: [
-        "Modelei a estrutura multi-tenant com workspaces, usuários, ofertas, assinaturas, pedidos, pagamentos e configurações.",
-        "Utilizo Supabase para PostgreSQL, autenticação e armazenamento, com Prisma na camada de acesso aos dados.",
-        "Desenvolvo validações de entrada com Zod para proteger operações do dashboard e das APIs.",
+        "Modelagem da estrutura multi-tenant com workspaces, usuários, ofertas, assinaturas, pedidos, pagamentos e configurações.",
+        "Uso de Supabase para PostgreSQL, autenticação e armazenamento, com Prisma na camada de acesso aos dados.",
+        "Validação de entradas com Zod para proteção das operações do dashboard e das APIs.",
       ],
     },
     {
       title: "Pagamentos e checkout",
       items: [
-        "Integrei Pix e cartão com a Efí Bank para vendas dos lojistas e cobrança dos planos da plataforma.",
-        "Desenvolvi processamento de webhooks, atualização de status dos pagamentos e conciliação das cobranças.",
-        "Estruturei o checkout para calcular o frete antes do pagamento e apresentar o valor total da compra.",
+        "Integração de Pix e cartão com a Efí Bank para vendas dos lojistas e cobrança dos planos da plataforma.",
+        "Processamento de webhooks, atualização do status dos pagamentos e conciliação das cobranças.",
+        "Estruturação do checkout para cálculo do frete antes do pagamento e apresentação do valor total da compra.",
       ],
     },
     {
       title: "Frete e integrações",
       items: [
-        "Integrei o Melhor Envio via OAuth2 para cotação, compra de etiquetas e rastreamento.",
-        "Implementei ativação do frete por workspace, permitindo configuração independente para cada lojista.",
-        "Integrei pixels Meta, TikTok e Google Tag Manager às vitrines públicas.",
+        "Integração com o Melhor Envio via OAuth2 para cotação, compra de etiquetas e rastreamento.",
+        "Ativação do frete por workspace, permitindo configuração independente para cada lojista.",
+        "Integração de pixels Meta, TikTok e Google Tag Manager às vitrines públicas.",
       ],
     },
     {
       title: "Infraestrutura e performance",
       items: [
-        "Implementei domínios personalizados com Cloudflare for SaaS.",
-        "Utilizo Redis como buffer de eventos de analytics para reduzir gravações diretas no banco.",
-        "Desenvolvi métricas de visualizações, cliques, compartilhamentos e CTR para o dashboard.",
+        "Implementação de domínios personalizados com Cloudflare for SaaS.",
+        "Uso de Redis como buffer de eventos de analytics para reduzir gravações diretas no banco.",
+        "Desenvolvimento de métricas de visualizações, cliques, compartilhamentos e CTR para o dashboard.",
       ],
     },
     {
       title: "Administração do SaaS",
       items: [
-        "Desenvolvi painel interno para gestão de usuários, planos, assinaturas, cobranças e registros da Efí Bank.",
-        "Implementei recursos administrativos para acompanhamento da operação e suporte aos lojistas.",
+        "Desenvolvimento de painel interno para gestão de usuários, planos, assinaturas, cobranças e registros da Efí Bank.",
+        "Implementação de recursos administrativos para acompanhamento da operação e suporte aos lojistas.",
       ],
     },
   ],

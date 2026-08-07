@@ -70,7 +70,7 @@ export default function LinkVitriniProjectPage() {
         <section aria-labelledby="work-title">
           <div className="mb-8">
             <p className="mb-2 text-sm font-bold uppercase tracking-[0.18em] text-blue-400">Do macro ao micro</p>
-            <h2 id="work-title" className="text-fluid-h2 font-bold text-white">Como desenvolvo o produto</h2>
+            <h2 id="work-title" className="text-fluid-h2 font-bold text-white">Arquitetura e entregas técnicas</h2>
           </div>
 
           <div className="grid gap-6 md:grid-cols-2">

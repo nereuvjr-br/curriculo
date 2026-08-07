@@ -10,7 +10,7 @@
 
 ## 🚀 Perfil Profissional
 
-Especialista em resolver problemas técnicos em ambientes de missão crítica. Minha atuação une infraestrutura, suporte avançado e desenvolvimento para manter operações estáveis e transformar necessidades do negócio em soluções eficientes.
+Especialista em resolução de problemas técnicos em ambientes de missão crítica, unindo infraestrutura, suporte avançado e desenvolvimento para manter operações estáveis e transformar necessidades do negócio em soluções eficientes.
 
 - **Infraestrutura & Redes:** 10+ anos em suporte N3, administração de servidores (Linux/Windows), Virtualização com Proxmox e soluções de Alta Disponibilidade.
 - **Desenvolvimento & Automação:** Aplicações web, integrações via API, ferramentas internas e automação de tarefas e processos.
