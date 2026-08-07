@@ -334,7 +334,7 @@ export default function Home() {
               <DifferentialCard title="10+ anos" description="Experiência sólida" />
               <DifferentialCard title="24/7" description="Alta disponibilidade" />
               <DifferentialCard title="Open Source" description="Foco Estratégico" />
-              <DifferentialCard title="Desenvolvimento" description="Soluções sob medida" />
+              <DifferentialCard title="Full Stack" description="Soluções sob medida" />
               <DifferentialCard title="Críticos" description="Ambientes" />
             </div>
           </section>
@@ -435,7 +435,7 @@ function DifferentialCard({ title, description }: { title: string; description: 
   return (
     <div className="glass glass-hover rounded-2xl p-6 text-center border border-white/5 hover:border-blue-500/30 transition-all flex flex-col items-center group relative overflow-hidden">
       <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-blue-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-      <h3 className="text-white font-bold text-lg mb-2 group-hover:text-blue-400 transition-colors uppercase tracking-tight">{title}</h3>
+      <h3 className="max-w-full break-words text-white font-bold text-base leading-tight mb-2 group-hover:text-blue-400 transition-colors uppercase tracking-tight">{title}</h3>
       <p className="text-gray-500 text-xs font-medium uppercase tracking-widest">{description}</p>
     </div>
   );
