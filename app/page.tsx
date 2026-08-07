@@ -1,6 +1,7 @@
-"use client";
-
-import { Mail, Phone, MapPin, MessageCircle, Server, Shield, Code, Wrench, Star, Download, Brain, Bot, Cloud } from "lucide-react";
+import Image from "next/image";
+import { Mail, Phone, MapPin, MessageCircle, Server, Shield, Code, Wrench, Star, Brain, Bot, Cloud, ExternalLink, ShoppingBag } from "lucide-react";
+import { experiences, featuredProject, professionalSummary, profile } from "./data";
+import { PrintButton } from "./print-button";
 
 export default function Home() {
   return (
@@ -13,20 +14,17 @@ export default function Home() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Person",
-            "name": "Nereu Vieira Jr",
-            "jobTitle": "Especialista em TI, Suporte N3 e Desenvolvedor Vibe Coding",
-            "url": "https://www.nereujr.com.br",
-            "sameAs": [
-              "https://www.linkedin.com/in/nereuvieirajr",
-              "https://github.com/nereuvieirajr"
-            ],
+            "name": profile.shortName,
+            "jobTitle": "Especialista em TI, Suporte N3 e Desenvolvedor de Soluções",
+            "url": profile.website,
+            "sameAs": [profile.linkedin, profile.github],
             "address": {
               "@type": "PostalAddress",
               "addressLocality": "Campina Grande",
               "addressRegion": "PB",
               "addressCountry": "BR"
             },
-            "description": "Especialista em infraestrutura crítica com mais de uma década de experiência e pioneiro em Vibe Coding com IA."
+            "description": "Especialista em suporte N3, infraestrutura crítica, redes, automação e desenvolvimento de soluções."
           })
         }}
       />
@@ -39,7 +37,7 @@ export default function Home() {
         <header className="border-b-[3px] border-black pb-4 mb-6 flex justify-between items-start">
           <div>
             <h1 className="text-4xl font-black uppercase tracking-tighter leading-none mb-2">Nereu Vieira Jr.</h1>
-            <p className="text-lg font-bold text-gray-800 uppercase tracking-tight">Especialista em TI | Suporte N3 e Dev Vibe Coding</p>
+            <p className="text-lg font-bold text-gray-800 uppercase tracking-tight">Especialista em TI | Suporte N3 e Desenvolvedor</p>
           </div>
           <div className="flex items-start gap-4 text-right">
             <div className="text-sm font-medium leading-tight">
@@ -51,8 +49,10 @@ export default function Home() {
               <p className="font-bold underline mt-1">nereujr.com.br</p>
             </div>
             <div className="flex flex-col items-center">
-              <img 
-                src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.nereujr.com.br" 
+              <Image
+                src="/qr-website.png"
+                width={150}
+                height={150}
                 alt="QR Code Website" 
                 className="w-16 h-16 border border-black p-1"
               />
@@ -67,65 +67,40 @@ export default function Home() {
             <section>
               <h2 className="text-lg font-black uppercase border-b-2 border-black mb-3">Resumo Profissional</h2>
               <p className="text-sm leading-relaxed text-justify">
-                Especialista em TI e Graduando em IA com 10+ anos de experiência na intersecção entre infraestrutura robusta e automação inteligente. Expert em transformar processos manuais lentos em fluxos digitais escaláveis utilizando Vibe Coding e IA. Sólido conhecimento em modelagem de dados, segurança perimetral e implementação de soluções de alta disponibilidade em ambientes críticos.
+                {professionalSummary}
               </p>
             </section>
 
             <section>
-              <h2 className="text-lg font-black uppercase border-b-2 border-black mb-3">Projetos em Destaque</h2>
-              <div className="space-y-4">
-                <div className="border-l-4 border-black pl-4 py-1">
-                  <h3 className="font-black text-base">Guia do São João — Vibe Coding com IA</h3>
-                  <p className="text-xs font-bold text-gray-700 mb-2 italic">Bureau de Inteligência Cultural · Copa do Mundo 2026</p>
-                  <ul className="text-sm space-y-1 list-disc list-inside">
-                    <li><strong>Geointeligência:</strong> Integração de dados em tempo real e visualização complexa para tomada de decisão.</li>
-                    <li><strong>Auditoria de Impacto Cultural:</strong> Modelo matemático próprio para análise de dados e métricas do evento.</li>
-                  </ul>
+              <h2 className="text-lg font-black uppercase border-b-2 border-black mb-3">Projeto Atual</h2>
+              <div className="border-l-4 border-black pl-4 py-1">
+                <div className="flex justify-between items-start">
+                  <h3 className="font-black text-base">{featuredProject.name}</h3>
+                  <span className="text-[10px] font-bold">linkvitrini.com.br</span>
                 </div>
-
+                <p className="text-xs font-bold text-gray-700 mb-2">{featuredProject.role}</p>
+                <p className="text-sm mb-2">{featuredProject.description}</p>
+                <ul className="text-[10pt] leading-snug space-y-0.5 list-disc list-inside">
+                  {featuredProject.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                </ul>
               </div>
             </section>
 
             <section>
               <h2 className="text-lg font-black uppercase border-b-2 border-black mb-3">Experiência Profissional</h2>
                 <div className="space-y-4">
-                  <div>
-                    <div className="flex justify-between items-start mb-0.5">
-                      <h3 className="font-black text-sm uppercase">NJR Tech</h3>
-                      <span className="text-[10px] font-bold">Jan/2015 – Presente</span>
+                  {experiences.map((experience) => (
+                    <div key={experience.company}>
+                      <div className="flex justify-between items-start mb-0.5">
+                        <h3 className="font-black text-sm uppercase">{experience.company}</h3>
+                        <span className="text-[10px] font-bold">{experience.period}</span>
+                      </div>
+                      <p className="text-[11px] font-bold text-gray-700 mb-1">{experience.role}</p>
+                      <ul className="text-[10pt] leading-snug space-y-0.5 list-disc list-inside">
+                        {experience.items.map((item) => <li key={item}>{item}</li>)}
+                      </ul>
                     </div>
-                    <p className="text-[11px] font-bold text-gray-700 mb-1">Consultor de TI Sênior / Suporte N3</p>
-                    <ul className="text-[10pt] leading-snug space-y-0.5 list-disc list-inside">
-                      <li><strong>Otimização de Processos:</strong> Implementação de soluções Open Source (Rocket.Chat, Novo SGA) resultando na padronização do atendimento ao cliente e redução de X% no tempo de resposta.</li>
-                      <li><strong>Integração de Sistemas:</strong> Desenvolvimento de conectores via API para unificar dados de infraestrutura e facilitar a tomada de decisão gerencial.</li>
-                      <li><strong>Case Cartório Koerner:</strong> Modernização tecnológica com foco em zero downtime, garantindo a continuidade de processos legais críticos e conformidade com Provimento 213 CNJ.</li>
-                      <li>Gestão 24/7: servidores, redes, backups e segurança.</li>
-                      <li>VPNs (WireGuard, Tailscale) e Redundância Starlink + Fibra.</li>
-                    </ul>
-                  </div>
-                  <div>
-                    <div className="flex justify-between items-start mb-0.5">
-                      <h3 className="font-black text-sm uppercase">DF Assistência Técnica LTDA</h3>
-                      <span className="text-[10px] font-bold">Jan/2020 – Mai/2023</span>
-                    </div>
-                    <p className="text-[11px] font-bold text-gray-700 mb-1">Analista / Técnico de Informática</p>
-                    <ul className="text-[10pt] leading-snug space-y-0.5 list-disc list-inside">
-                      <li>Suporte avançado N2/N3 em ambientes críticos de rede.</li>
-                      <li>Gestão de chamados com SLA e continuidade operacional.</li>
-                      <li>Planejamento e controle de materiais técnicos de campo.</li>
-                    </ul>
-                  </div>
-                  <div>
-                    <div className="flex justify-between items-start mb-0.5">
-                      <h3 className="font-black text-sm uppercase">Personnaliser Colchões</h3>
-                      <span className="text-[10px] font-bold">Set/2015 – Set/2019</span>
-                    </div>
-                    <p className="text-[11px] font-bold text-gray-700 mb-1">Técnico de TI</p>
-                    <ul className="text-[10pt] leading-snug space-y-0.5 list-disc list-inside">
-                      <li>Gestão integral da infra de ambiente industrial por 4 anos.</li>
-                      <li>Suporte administrativo/produtivo e manutenção de rede local.</li>
-                    </ul>
-                  </div>
+                  ))}
                 </div>
             </section>
           </div>
@@ -137,9 +112,9 @@ export default function Home() {
               <ul className="text-sm space-y-2">
                 <li><strong>Engenharia de Dados & SQL:</strong> Python, Modelagem de dados relacionais, consultas complexas, BigQuery e ETL.</li>
                 <li><strong>Automação Low-Code/No-Code:</strong> Make (Integromat), Google Apps Script e n8n.</li>
-                <li><strong>Visualização de Dados:</strong> Criação de dashboards dinâmicos do zero com Vibe Coding, integrados a bases em tempo real.</li>
+                <li><strong>Visualização de Dados:</strong> Desenvolvimento de dashboards integrados a bases em tempo real.</li>
                 <li><strong>Gestão de Processos:</strong> Mapeamento de fluxos, melhorias sistêmicas (Foco em ROI e escalabilidade).</li>
-                <li><strong>Stack de IA (Generativa):</strong> Engenharia de Prompt, APIs de LLMs (Gemini/OpenAI) e Vibe Coding.</li>
+                <li><strong>Inteligência Artificial:</strong> Engenharia de prompt, APIs de LLMs, modelos preditivos e NLP.</li>
                 <li><strong>Machine Learning & IA Analítica:</strong> Python, Modelos preditivos, rotulação de datasets e NLP.</li>
                 <li><strong>Infraestrutura e Redes:</strong> Proxmox, Cloud, pfSense, VPNs (WireGuard), Backup e Alta Disponibilidade.</li>
               </ul>
@@ -179,7 +154,7 @@ export default function Home() {
                 <li>✦ 10+ anos de experiência</li>
                 <li>✦ Alta disponibilidade 24/7</li>
                 <li>✦ Open Source estratégico</li>
-                <li>✦ Vibe Coding com IA</li>
+                <li>✦ Desenvolvimento de soluções</li>
                 <li>✦ Ambientes críticos</li>
               </ul>
             </section>
@@ -220,7 +195,7 @@ export default function Home() {
               Especialista em Infraestrutura <span className="text-white">·</span> Redes <span className="text-white">·</span> Alta Disponibilidade
             </p>
             <p className="text-lg md:text-xl text-blue-400 font-semibold mb-8 max-w-2xl mx-auto uppercase tracking-wide">
-              Suporte N3 e Desenvolvedor Vibe Coding
+              Suporte N3 e Desenvolvedor de Soluções
             </p>
             
             <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-400 mb-10">
@@ -235,10 +210,6 @@ export default function Home() {
               <a href="tel:+5583986583508" className="flex items-center gap-2 hover:text-white transition-colors group">
                 <Phone size={18} className="text-blue-500 group-hover:scale-110 transition-transform" />
                 (83) 98658-3508
-              </a>
-              <a href="https://guiadosaojoao.com.br" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white transition-colors group border-b border-transparent hover:border-blue-500/50">
-                <Star size={18} className="text-blue-500 group-hover:scale-110 transition-transform" />
-                guiadosaojoao.com.br
               </a>
             </div>
 
@@ -260,13 +231,7 @@ export default function Home() {
                   <svg viewBox="0 0 24 24" width={24} height={24} fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
                 </a>
               </div>
-              <button 
-                onClick={() => window.print()} 
-                className="flex items-center gap-2 bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 px-6 py-3 rounded-xl font-bold transition-all border border-blue-500/20 group"
-              >
-                <Download size={20} className="group-hover:translate-y-0.5 transition-transform" />
-                Baixar PDF
-              </button>
+              <PrintButton />
             </div>
 
             <div className="mt-16 animate-bounce opacity-50 flex flex-col items-center gap-2">
@@ -284,48 +249,44 @@ export default function Home() {
               Resumo Profissional
             </h2>
             <p className="text-gray-400 leading-relaxed text-lg max-w-prose">
-              <strong className="text-white font-semibold">Especialista em TI</strong> e Graduando em IA com 10+ anos de experiência na intersecção entre <strong className="text-white font-semibold">infraestrutura robusta</strong> e automação inteligente. Expert em transformar processos manuais lentos em <strong className="text-blue-400 font-semibold">fluxos digitais escaláveis</strong> utilizando Vibe Coding e IA. Sólido conhecimento em modelagem de dados, segurança perimetral e implementação de soluções de alta disponibilidade em ambientes críticos.
+              {professionalSummary}
             </p>
           </section>
 
-          {/* Projetos em Destaque */}
           <section className="animate-reveal stagger-2">
-            <div className="flex items-center gap-3 mb-8">
+            <h2 className="text-fluid-h2 font-bold text-white mb-8 flex items-center gap-3">
               <span className="w-8 h-px bg-blue-500/50"></span>
-              <h2 className="text-fluid-h2 font-bold text-white">Projetos em Destaque</h2>
-            </div>
-            
-            <div className="space-y-8">
-              <div className="glass border-2 border-blue-500/20 rounded-3xl p-8 md:p-12 relative overflow-hidden group hover:border-blue-500/40 transition-all">
-                <div className="relative z-10">
-                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
-                    <div>
-                      <h3 className="text-3xl font-black text-white mb-2 flex items-center gap-3">
-                        <span className="text-blue-500">✦</span> Guia do São João
-                      </h3>
-                      <div className="flex flex-wrap items-center gap-3 text-blue-400 font-semibold mb-1">
-                        <span>Vibe Coding com IA</span>
-                        <a href="https://guiadosaojoao.com.br" target="_blank" rel="noopener noreferrer" className="text-sm bg-blue-500/10 hover:bg-blue-500/20 px-3 py-1 rounded-full border border-blue-500/20 transition-all">guiadosaojoao.com.br</a>
+              Projeto Atual
+            </h2>
+            <article className="glass glass-hover rounded-3xl border border-blue-500/20 p-8 md:p-10 relative overflow-hidden">
+              <div className="relative z-10">
+                <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
+                  <div>
+                    <div className="mb-3 flex items-center gap-3">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400">
+                        <ShoppingBag size={24} />
+                      </span>
+                      <div>
+                        <h3 className="text-3xl font-black text-white">{featuredProject.name}</h3>
+                        <p className="text-sm font-semibold text-blue-400">{featuredProject.role}</p>
                       </div>
-                      <p className="text-gray-500 text-sm font-medium">Bureau de Inteligência Cultural · Copa do Mundo 2026</p>
                     </div>
                   </div>
-                  <p className="text-white text-lg font-medium mb-8 leading-relaxed">Plataforma editorial de curadoria do Maior São João do Mundo — Campina Grande, PB</p>
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <ul className="space-y-4">
-                      <ProjectHighlight text="Geointeligência em tempo real: transformação de dados complexos em informação visual interativa." />
-                      <ProjectHighlight text="Auditoria de Impacto Cultural: modelo matemático próprio para análise de dados e métricas." />
-                    </ul>
-                    <ul className="space-y-4">
-                      <ProjectHighlight text="Desenvolvimento full-stack com Vibe Coding focando em experiência e UX 'Luxury Nordestina'." />
-                      <ProjectHighlight text="Integração logística e operacional independente." />
-                    </ul>
-                  </div>
+                  <a href={featuredProject.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-blue-500/30 bg-blue-500/10 px-4 py-2 text-sm font-bold text-blue-300 transition-colors hover:bg-blue-500/20">
+                    Acessar plataforma <ExternalLink size={16} />
+                  </a>
                 </div>
+                <p className="mt-5 max-w-3xl text-lg leading-relaxed text-gray-300">{featuredProject.description}</p>
+                <ul className="mt-7 grid gap-4 md:grid-cols-2">
+                  {featuredProject.highlights.map((highlight) => (
+                    <li key={highlight} className="flex gap-3 text-sm leading-relaxed text-gray-400">
+                      <span className="font-bold text-blue-500">/</span>
+                      {highlight}
+                    </li>
+                  ))}
+                </ul>
               </div>
-
-
-            </div>
+            </article>
           </section>
 
           {/* Competências */}
@@ -339,9 +300,9 @@ export default function Home() {
               <SkillCard icon={<Brain size={22} />} title="Machine Learning" items={["Python", "Modelos", "NLP"]} description="Uso de Python para desenvolvimento de modelos preditivos, processamento de linguagem natural e rotulação de datasets." />
               <SkillCard icon={<Bot size={22} />} title="Agentes & LLMs" items={["OpenAI", "Gemini", "Pipelines"]} description="Implementação de pipelines cognitivos e agentes de IA para orquestração de fluxos de negócio." />
               <SkillCard icon={<Wrench size={22} />} title="Low-Code/No-Code" items={["Make", "Apps Script", "n8n"]} description="Experiência em automação de fluxos com Make (Integromat), Google Apps Script e n8n." />
-              <SkillCard icon={<Code size={22} />} title="Visualização de Dados" items={["Dashboards", "Vibe Coding", "Tempo Real"]} description="Criação de dashboards dinâmicos do zero com Vibe Coding integrados a bases de dados em tempo real." />
+              <SkillCard icon={<Code size={22} />} title="Desenvolvimento Web" items={["Next.js", "TypeScript", "APIs"]} description="Desenvolvimento de aplicações, painéis administrativos e integrações web voltadas às necessidades do negócio." />
               <SkillCard icon={<Star size={22} />} title="Gestão de Processos" items={["Mapeamento", "Melhorias Sistêmicas"]} description="Mapeamento de fluxos operacionais, identificação de gargalos e implementação de melhorias sistêmicas." />
-              <SkillCard icon={<Shield size={22} />} title="Stack de IA (Generativa)" items={["Prompt Eng.", "APIs LLM", "Vibe Coding"]} description='Engenharia de Prompt, integração de APIs de LLMs em fluxos de trabalho e desenvolvimento com "Vibe Coding".' />
+              <SkillCard icon={<Shield size={22} />} title="Inteligência Artificial" items={["Prompt Eng.", "APIs LLM", "Automação"]} description="Integração de modelos de linguagem e recursos de IA em aplicações e fluxos de trabalho." />
               <SkillCard icon={<Cloud size={22} />} title="Cloud & MLOps" items={["Deploy", "Nuvem", "Pipelines"]} description="Implantação contínua de aplicações baseadas em Inteligência Artificial em ambientes de nuvem." />
               <SkillCard icon={<Server size={22} />} title="Infraestrutura e Redes" items={["Proxmox", "Cloud", "VPNs"]} description="Virtualização, nuvem, segurança perimetral (pfSense) e Disaster Recovery avançado." />
             </div>
@@ -354,39 +315,9 @@ export default function Home() {
               Experiência Profissional
             </h2>
             <div className="space-y-10">
-              <ExperienceCard 
-                company="NJR Tech" 
-                role="Consultor de TI Sênior / Suporte N3" 
-                period="Jan/2015 – Presente" 
-                items={[
-                  "Otimização de Processos: Implementação de soluções Open Source (Rocket.Chat, Novo SGA) resultando na padronização do atendimento ao cliente e redução de X% no tempo de resposta.",
-                  "Integração de Sistemas: Desenvolvimento de conectores via API para unificar dados de infraestrutura e facilitar a tomada de decisão gerencial.",
-                  "Case Cartório Koerner: Modernização tecnológica com foco em zero downtime, garantindo a continuidade de processos legais críticos e conformidade com Provimento 213 CNJ.",
-                  "Gestão completa de redes, servidores e segurança 24/7.",
-                  "Redundância Starlink + Fibra e VPNs seguras (WireGuard).",
-                  "Vibe Coding: Automações web e ferramentas potencializadas por IA."
-                ]} 
-              />
-              <ExperienceCard 
-                company="DF Assistência Técnica LTDA" 
-                role="Analista / Técnico de Informática" 
-                period="Jan/2020 – Mai/2023" 
-                items={[
-                  "Suporte avançado N2/N3 em ambientes críticos.",
-                  "Gestão de chamados com SLA e continuidade operacional.",
-                  "Planejamento e controle de materiais técnicos de campo."
-                ]} 
-              />
-              <ExperienceCard 
-                company="Personnaliser Colchões" 
-                role="Técnico de TI" 
-                period="Set/2015 – Set/2019" 
-                items={[
-                  "Gestão integral da infraestrutura industrial por 4 anos.",
-                  "Suporte administrativo/produtivo e manutenção de rede local.",
-                  "Garantia de disponibilidade contínua dos sistemas de produção."
-                ]} 
-              />
+              {experiences.map((experience) => (
+                <ExperienceCard key={experience.company} {...experience} items={[...experience.items]} />
+              ))}
             </div>
           </section>
 
@@ -441,7 +372,7 @@ export default function Home() {
               <DifferentialCard title="10+ anos" description="Experiência sólida" />
               <DifferentialCard title="24/7" description="Alta disponibilidade" />
               <DifferentialCard title="Open Source" description="Foco Estratégico" />
-              <DifferentialCard title="Vibe Coding" description="Agilidade com IA" />
+              <DifferentialCard title="Desenvolvimento" description="Soluções sob medida" />
               <DifferentialCard title="Críticos" description="Ambientes" />
             </div>
           </section>
@@ -452,8 +383,10 @@ export default function Home() {
             <div className="flex flex-col items-center group cursor-pointer">
               <div className="p-3 bg-white/5 rounded-2xl border border-white/10 group-hover:border-blue-500/30 transition-all mb-3 relative overflow-hidden">
                 <div className="absolute inset-0 bg-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                <img 
-                  src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.nereujr.com.br&color=3b82f6&bgcolor=000" 
+                <Image
+                  src="/qr-website-blue.png"
+                  width={150}
+                  height={150}
                   alt="QR Code Nereu Jr" 
                   className="w-20 h-20 opacity-80 group-hover:opacity-100 transition-opacity relative z-10"
                 />
@@ -533,15 +466,6 @@ function ExperienceCard({
         ))}
       </ul>
     </div>
-  );
-}
-
-function ProjectHighlight({ text }: { text: string }) {
-  return (
-    <li className="text-gray-400 text-sm flex gap-3 leading-relaxed group/item">
-      <span className="text-blue-500 font-bold group-hover/item:scale-125 transition-transform">✦</span>
-      {text}
-    </li>
   );
 }
 

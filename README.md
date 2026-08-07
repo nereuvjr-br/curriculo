@@ -1,6 +1,6 @@
-# Nereu Vieira Jr | Suporte N3 & Desenvolvedor Vibe Coding
+# Nereu Vieira Jr | Suporte N3 & Desenvolvedor
 
-> Especialista em TI com mais de 10 anos de experiência em infraestrutura crítica, redes e automação inteligente. Pioneiro na metodologia **Vibe Coding** utilizando IA para elevar a produtividade e robustez sistêmica.
+> Especialista em TI com mais de 10 anos de experiência em suporte N3, infraestrutura crítica, redes, automação e desenvolvimento de soluções.
 
 [![Website](https://img.shields.io/badge/Website-nereujr.com.br-blue?style=for-the-badge&logo=google-chrome&logoColor=white)](https://www.nereujr.com.br)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Perfil-blue?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/nereuvjr/)
@@ -10,11 +10,12 @@
 
 ## 🚀 Perfil Profissional
 
-Especialista em resolver complexidades técnicas em ambientes de missão crítica. Minha atuação une a precisão da **Infraestrutura N3** com a agilidade do **Desenvolvimento Moderno (Vibe Coding)**.
+Especialista em resolver problemas técnicos em ambientes de missão crítica. Minha atuação une infraestrutura, suporte avançado e desenvolvimento para manter operações estáveis e transformar necessidades do negócio em soluções eficientes.
 
 - **Infraestrutura & Redes:** 10+ anos em suporte N3, administração de servidores (Linux/Windows), Virtualização com Proxmox e soluções de Alta Disponibilidade.
-- **Vibe Coding & IA:** Especialista em utilizar LLMs e agentes de IA para acelerar o ciclo de desenvolvimento, automação de tarefas e análise de dados.
-- **Full Stack Development:** Expertise em Python (Backend/Automação) e Next.js (Frontend/UI de alto desempenho).
+- **Desenvolvimento & Automação:** Aplicações web, integrações via API, ferramentas internas e automação de tarefas e processos.
+- **Inteligência Artificial:** Integração de LLMs, agentes e modelos preditivos em aplicações e fluxos de trabalho.
+- **Full Stack Development:** Python para backend e automação; Next.js e TypeScript para interfaces e aplicações web.
 
 ---
 
@@ -46,7 +47,7 @@ O projeto está configurado com **GA4** (`G-0SCY54SM2S`) para monitoramento de a
 ## 📧 Contato
 
 - **Site:** [nereujr.com.br](https://www.nereujr.com.br)
-- **E-mail:** [Seu Email Aqui] *(Ajuste conforme necessário)*
+- **E-mail:** [contato@nereujr.com.br](mailto:contato@nereujr.com.br)
 
 ---
 

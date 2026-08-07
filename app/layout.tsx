@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Script from "next/script";
+import { AnalyticsConsent } from "./analytics-consent";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,13 +14,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Nereu Vieira Jr | Suporte N3 & Desenvolvedor Vibe Coding",
+  metadataBase: new URL("https://www.nereujr.com.br"),
+  title: "Nereu Vieira Jr | Suporte N3 & Desenvolvedor",
   description:
-    "Especialista em TI com 10+ anos de experiência em infraestrutura, redes e suporte N3. Pioneiro em Vibe Coding com IA para automação e alta disponibilidade em ambientes críticos.",
+    "Especialista em TI com mais de 10 anos de experiência em suporte N3, infraestrutura, redes, servidores, automação e desenvolvimento de soluções.",
   keywords: [
     "Nereu Vieira Jr",
     "Suporte N3",
-    "Vibe Coding",
+    "Desenvolvedor de Soluções",
     "Especialista em TI",
     "Infraestrutura de Redes",
     "Proxmox",
@@ -30,18 +31,21 @@ export const metadata: Metadata = {
     "Open Source Estratégico"
   ],
   authors: [{ name: "Nereu Vieira Jr", url: "https://www.nereujr.com.br" }],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Nereu Vieira Jr | Suporte N3 & Desenvolvedor Vibe Coding",
+    title: "Nereu Vieira Jr | Suporte N3 & Desenvolvedor",
     description: "Especialista em TI e Infraestrutura de Missão Crítica. 10+ anos resolvendo complexidade técnica com precisão executiva.",
     url: "https://www.nereujr.com.br",
     siteName: "Nereu Jr Resume",
     locale: "pt_BR",
     type: "website",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Nereu Vieira Jr — Especialista em TI" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nereu Vieira Jr | Suporte N3 & Desenvolvedor Vibe Coding",
-    description: "Especialista em Infraestrutura e Vibe Coding com IA.",
+    title: "Nereu Vieira Jr | Suporte N3 & Desenvolvedor",
+    description: "Especialista em suporte N3, infraestrutura, redes, automação e desenvolvimento de soluções.",
+    images: ["/opengraph-image"],
   },
   robots: {
     index: true,
@@ -60,21 +64,8 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        {/* Google Tag (gtag.js) */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-0SCY54SM2S"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-
-            gtag('config', 'G-0SCY54SM2S');
-          `}
-        </Script>
         {children}
+        <AnalyticsConsent />
       </body>
     </html>
   );
