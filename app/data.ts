@@ -94,14 +94,24 @@ export const experiences = [
   {
     company: "NJR Tech",
     role: "Consultor de TI Sênior / Suporte N3",
-    period: "Jan/2015 – Presente",
+    period: "Jan/2015 – Jan/2026",
     items: [
-      "Otimização de processos com soluções Open Source, como Rocket.Chat e Novo SGA, padronizando o atendimento ao cliente.",
-      "Integração de sistemas por meio de conectores via API para unificar dados de infraestrutura e apoiar decisões gerenciais.",
-      "Modernização tecnológica do Cartório Koerner com foco em continuidade operacional e conformidade com o Provimento 213 do CNJ.",
-      "Gestão completa de redes, servidores, backups e segurança 24/7.",
-      "Redundância Starlink + fibra e VPNs seguras com WireGuard e Tailscale.",
-      "Desenvolvimento de aplicações web, automações e ferramentas internas para reduzir tarefas manuais.",
+      "Atendimento N3 de incidentes complexos, com diagnóstico de causa raiz, correção de falhas e acompanhamento da estabilidade após a intervenção.",
+      "Administração de servidores Linux e Windows, serviços de rede, permissões, atualizações, rotinas de backup e recuperação de dados.",
+      "Implantação e manutenção de ambientes virtualizados com Proxmox, incluindo máquinas virtuais, armazenamento e continuidade dos serviços.",
+      "Configuração e suporte de redes, pfSense, regras de firewall, VPNs WireGuard e Tailscale, acesso remoto seguro e segmentação de ambientes.",
+      "Implementação de redundância de conectividade com Starlink e fibra para reduzir indisponibilidade em operações críticas.",
+      "Implantação de soluções Open Source, como Rocket.Chat e Novo SGA, para padronização da comunicação e do atendimento ao cliente.",
+      "Desenvolvimento de conectores via API, aplicações web, automações e ferramentas internas para integrar dados e reduzir tarefas manuais.",
+      "Modernização tecnológica do Cartório Koerner, com foco em continuidade operacional e adequação ao Provimento 213 do CNJ.",
+      "Documentação de configurações, procedimentos de suporte e rotinas de contingência para facilitar manutenção e recuperação dos ambientes.",
+    ],
+    printItems: [
+      "Suporte N3, diagnóstico de causa raiz e resolução de incidentes em ambientes críticos.",
+      "Administração de servidores Linux/Windows, Proxmox, redes, pfSense, backups e recuperação de dados.",
+      "VPNs com WireGuard/Tailscale e redundância de conectividade com Starlink + fibra.",
+      "Implantação de soluções Open Source e desenvolvimento de integrações via API e automações.",
+      "Modernização do Cartório Koerner com foco em continuidade operacional e Provimento 213 do CNJ.",
     ],
   },
   {
@@ -109,6 +119,11 @@ export const experiences = [
     role: "Analista / Técnico de Informática",
     period: "Jan/2020 – Mai/2023",
     items: [
+      "Suporte avançado N2/N3 em ambientes críticos de rede.",
+      "Gestão de chamados com SLA e continuidade operacional.",
+      "Planejamento e controle de materiais técnicos de campo.",
+    ],
+    printItems: [
       "Suporte avançado N2/N3 em ambientes críticos de rede.",
       "Gestão de chamados com SLA e continuidade operacional.",
       "Planejamento e controle de materiais técnicos de campo.",
@@ -122,6 +137,10 @@ export const experiences = [
       "Gestão integral da infraestrutura industrial por quatro anos.",
       "Suporte administrativo e produtivo, incluindo manutenção da rede local.",
       "Garantia de disponibilidade contínua dos sistemas de produção.",
+    ],
+    printItems: [
+      "Gestão integral da infraestrutura industrial por quatro anos.",
+      "Suporte administrativo e produtivo, manutenção de rede local e disponibilidade dos sistemas.",
     ],
   },
 ] as const;

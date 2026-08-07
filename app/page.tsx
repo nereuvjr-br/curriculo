@@ -98,7 +98,7 @@ export default function Home() {
                       </div>
                       <p className="text-[11px] font-bold text-gray-700 mb-1">{experience.role}</p>
                       <ul className="text-[10pt] leading-snug space-y-0.5 list-disc list-inside">
-                        {experience.items.map((item) => <li key={item}>{item}</li>)}
+                        {experience.printItems.map((item) => <li key={item}>{item}</li>)}
                       </ul>
                     </div>
                   ))}
