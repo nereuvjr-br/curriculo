@@ -121,22 +121,6 @@ export default function Home() {
             </section>
 
             <section>
-              <h2 className="text-lg font-black uppercase border-b-2 border-black mb-3">Formação</h2>
-              <p className="font-black text-sm">Graduando em IA (UNIFACISA)</p>
-              <div className="mt-1 space-y-1">
-                <p className="text-[11px] leading-tight text-gray-700">
-                  <strong className="text-black">Módulos Concluídos:</strong> Modelagem de Soluções com IA, Aplicações na Nuvem e Programação Estruturada.
-                </p>
-                <p className="text-[11px] leading-tight text-gray-700">
-                  <strong className="text-black">Cursando (2026.2):</strong> Machine Learning, Construção/Rotulação de Datasets e Ciência de Dados Avançada.
-                </p>
-                <p className="text-[11px] leading-tight text-gray-700 font-bold mt-1 pt-1 border-t border-gray-300">
-                  Competência Adicional (2026.3): <span className="font-normal">Criação e Modelagem de Banco de Dados Relacionais.</span>
-                </p>
-              </div>
-            </section>
-
-            <section>
               <h2 className="text-lg font-black uppercase border-b-2 border-black mb-3">Idiomas</h2>
               <div className="flex justify-between text-sm">
                 <span>Português</span>
@@ -321,41 +305,9 @@ export default function Home() {
             </div>
           </section>
 
-          {/* Formação & Idiomas */}
-          <section className="animate-reveal stagger-5 grid md:grid-cols-2 gap-8 text-white">
-            <div className="glass rounded-2xl p-8">
-              <h3 className="font-bold text-2xl mb-4">Formação Acadêmica</h3>
-              <p className="font-bold text-lg">Inteligência Artificial (UNIFACISA)</p>
-              <p className="text-blue-400 font-semibold mb-4">Graduação em curso</p>
-              
-              <div className="space-y-4 mb-6">
-                <div>
-                  <p className="text-[10px] text-gray-500 uppercase font-bold tracking-widest mb-1">Módulos Concluídos</p>
-                  <p className="text-gray-300 text-sm leading-relaxed">
-                    Modelagem de Soluções com IA, Aplicações Baseadas em IA na Nuvem, Programação Estruturada e Ciência de Dados Básica.
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[10px] text-blue-400/80 uppercase font-bold tracking-widest mb-1">Cursando Atualmente (2026.2)</p>
-                  <p className="text-gray-300 text-sm leading-relaxed">
-                    Machine Learning (Aprendizado de Máquina), Construção e Rotulação de Datasets e Ciência de Dados Avançada.
-                  </p>
-                </div>
-              </div>
-              
-              <div className="bg-blue-500/10 border border-blue-500/20 p-4 rounded-xl relative overflow-hidden group">
-                <div className="absolute inset-0 bg-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                <p className="text-xs text-blue-300 font-bold uppercase tracking-wider mb-1 flex items-center gap-2 relative z-10">
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
-                  </span>
-                  Competência Adicional (2026.3)
-                </p>
-                <p className="text-sm text-gray-200 font-medium relative z-10">Criação e Modelagem de Banco de Dados Relacionais.</p>
-              </div>
-            </div>
-            <div className="glass rounded-2xl p-8">
+          {/* Idiomas */}
+          <section className="animate-reveal stagger-5 text-white">
+            <div className="glass rounded-2xl p-8 max-w-xl">
               <h3 className="font-bold text-2xl mb-4">Idiomas</h3>
               <div className="flex justify-between items-center mb-2"><span>Português</span><span className="text-blue-400 font-bold text-sm">Nativo</span></div>
               <div className="flex justify-between items-center"><span>Inglês</span><span className="text-blue-400 font-bold text-sm">Técnico (leitura)</span></div>

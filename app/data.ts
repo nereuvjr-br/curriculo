@@ -13,7 +13,7 @@ export const profile = {
 } as const;
 
 export const professionalSummary =
-  "Especialista em TI e graduando em Inteligência Artificial, com mais de 10 anos de experiência em suporte N3, infraestrutura, redes e desenvolvimento de soluções. Atuo na administração de servidores Linux e Windows, virtualização, segurança, backups, alta disponibilidade, integrações entre sistemas e automação de processos. Meu foco é manter operações críticas estáveis e transformar necessidades do negócio em soluções técnicas claras, seguras e eficientes.";
+  "Especialista em TI com mais de 10 anos de experiência em suporte N3, infraestrutura, redes e desenvolvimento de soluções. Atuo na administração de servidores Linux e Windows, virtualização, segurança, backups, alta disponibilidade, integrações entre sistemas e automação de processos. Meu foco é manter operações críticas estáveis e transformar necessidades do negócio em soluções técnicas claras, seguras e eficientes.";
 
 export const featuredProject = {
   name: "LinkVitrini",
