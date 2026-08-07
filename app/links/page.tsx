@@ -29,10 +29,10 @@ export default function LinksPage() {
       primary: false,
     },
     {
-      title: "LinkVitrini",
-      url: "https://linkvitrini.com.br",
+      title: "Projeto LinkVitrini",
+      url: "/projetos/linkvitrini",
       icon: <ShoppingBag size={24} />,
-      description: "Plataforma SaaS de vitrines digitais e vendas",
+      description: "Arquitetura e desenvolvimento da plataforma SaaS",
       primary: false,
     },
     {

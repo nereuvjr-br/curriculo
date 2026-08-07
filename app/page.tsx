@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Mail, Phone, MapPin, MessageCircle, Server, Code, Cloud, ExternalLink, ShoppingBag } from "lucide-react";
 import { experiences, featuredProject, professionalSummary, profile } from "./data";
 import { PrintButton } from "./print-button";
@@ -81,7 +82,7 @@ export default function Home() {
                 <p className="text-xs font-bold text-gray-700 mb-2">{featuredProject.role}</p>
                 <p className="text-sm mb-2">{featuredProject.description}</p>
                 <ul className="text-[10pt] leading-snug space-y-0.5 list-disc list-inside">
-                  {featuredProject.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                  {featuredProject.printHighlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
                 </ul>
               </div>
             </section>
@@ -253,13 +254,18 @@ export default function Home() {
                       </div>
                     </div>
                   </div>
-                  <a href={featuredProject.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-blue-500/30 bg-blue-500/10 px-4 py-2 text-sm font-bold text-blue-300 transition-colors hover:bg-blue-500/20">
-                    Acessar plataforma <ExternalLink size={16} />
-                  </a>
+                  <div className="flex flex-wrap gap-3">
+                    <Link href="/projetos/linkvitrini" className="inline-flex items-center gap-2 rounded-xl bg-blue-500 px-4 py-2 text-sm font-bold text-black transition-colors hover:bg-blue-400">
+                      Ver detalhes técnicos
+                    </Link>
+                    <a href={featuredProject.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-blue-500/30 bg-blue-500/10 px-4 py-2 text-sm font-bold text-blue-300 transition-colors hover:bg-blue-500/20">
+                      Acessar plataforma <ExternalLink size={16} />
+                    </a>
+                  </div>
                 </div>
                 <p className="mt-5 max-w-3xl text-lg leading-relaxed text-gray-300">{featuredProject.description}</p>
                 <ul className="mt-7 grid gap-4 md:grid-cols-2">
-                  {featuredProject.highlights.map((highlight) => (
+                  {featuredProject.summaryHighlights.map((highlight) => (
                     <li key={highlight} className="flex gap-3 text-sm leading-relaxed text-gray-400">
                       <span className="font-bold text-blue-500">/</span>
                       {highlight}

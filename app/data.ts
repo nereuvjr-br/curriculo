@@ -21,13 +21,72 @@ export const featuredProject = {
   role: "Desenvolvedor Full Stack",
   description:
     "Plataforma SaaS para lojistas criarem vitrines digitais, divulgarem produtos e realizarem vendas por páginas otimizadas para dispositivos móveis.",
-  highlights: [
+  summaryHighlights: [
     "Desenvolvo a aplicação completa: páginas públicas, dashboard do lojista, checkout e painel administrativo.",
-    "Projeto fluxos mobile-first para criação de vitrines, cadastro de ofertas e finalização de compras.",
-    "Integro pagamentos Pix e cartão pela Efí Bank, incluindo webhooks, conciliação e gestão de cobranças.",
-    "Implementei cotação de frete, geração de etiquetas e rastreamento com o Melhor Envio.",
-    "Desenvolvi suporte a domínios personalizados com Cloudflare for SaaS e páginas públicas com cache e ISR.",
-    "Estruturei analytics de visualizações, cliques, compartilhamentos e conversão, além de internacionalização da plataforma.",
+    "Estruturei páginas públicas com ISR e interfaces mobile-first para criação de ofertas e finalização de compras.",
+    "Modelei a operação multi-tenant com usuários, workspaces, ofertas, pedidos, pagamentos e assinaturas.",
+    "Integrei Pix e cartão pela Efí Bank, com webhooks, atualização de status e conciliação de cobranças.",
+    "Integrei o Melhor Envio para cotação de frete, compra de etiquetas e rastreamento.",
+    "Implementei domínios personalizados com Cloudflare for SaaS e buffer de analytics em Redis.",
+    "Desenvolvi métricas de visualizações, cliques, compartilhamentos e CTR para o dashboard.",
+    "Implementei internacionalização independente para vitrines públicas e painel administrativo.",
+  ],
+  printHighlights: [
+    "Aplicação full stack com páginas públicas, dashboard, checkout e painel administrativo.",
+    "Arquitetura multi-tenant com Next.js, Supabase, Prisma e PostgreSQL.",
+    "Pagamentos Pix/cartão pela Efí Bank e frete integrado ao Melhor Envio.",
+    "Domínios personalizados com Cloudflare for SaaS e analytics com Redis.",
+    "Interfaces mobile-first, internacionalização e métricas de conversão.",
+  ],
+  technicalSections: [
+    {
+      title: "Arquitetura e frontend",
+      items: [
+        "Desenvolvo a aplicação com Next.js 16, React 19 e TypeScript, utilizando App Router e Server Components.",
+        "Estruturei páginas públicas com ISR para entregar carregamento rápido e reduzir consultas repetidas à aplicação.",
+        "Desenvolvi interfaces responsivas para dashboard, criação de ofertas, checkout e painel administrativo.",
+        "Implementei internacionalização própria, separando o idioma da vitrine do idioma do painel administrativo.",
+      ],
+    },
+    {
+      title: "Backend e dados",
+      items: [
+        "Modelei a estrutura multi-tenant com workspaces, usuários, ofertas, assinaturas, pedidos, pagamentos e configurações.",
+        "Utilizo Supabase para PostgreSQL, autenticação e armazenamento, com Prisma na camada de acesso aos dados.",
+        "Desenvolvo validações de entrada com Zod para proteger operações do dashboard e das APIs.",
+      ],
+    },
+    {
+      title: "Pagamentos e checkout",
+      items: [
+        "Integrei Pix e cartão com a Efí Bank para vendas dos lojistas e cobrança dos planos da plataforma.",
+        "Desenvolvi processamento de webhooks, atualização de status dos pagamentos e conciliação das cobranças.",
+        "Estruturei o checkout para calcular o frete antes do pagamento e apresentar o valor total da compra.",
+      ],
+    },
+    {
+      title: "Frete e integrações",
+      items: [
+        "Integrei o Melhor Envio via OAuth2 para cotação, compra de etiquetas e rastreamento.",
+        "Implementei ativação do frete por workspace, permitindo configuração independente para cada lojista.",
+        "Integrei pixels Meta, TikTok e Google Tag Manager às vitrines públicas.",
+      ],
+    },
+    {
+      title: "Infraestrutura e performance",
+      items: [
+        "Implementei domínios personalizados com Cloudflare for SaaS.",
+        "Utilizo Redis como buffer de eventos de analytics para reduzir gravações diretas no banco.",
+        "Desenvolvi métricas de visualizações, cliques, compartilhamentos e CTR para o dashboard.",
+      ],
+    },
+    {
+      title: "Administração do SaaS",
+      items: [
+        "Desenvolvi painel interno para gestão de usuários, planos, assinaturas, cobranças e registros da Efí Bank.",
+        "Implementei recursos administrativos para acompanhamento da operação e suporte aos lojistas.",
+      ],
+    },
   ],
 } as const;
 
