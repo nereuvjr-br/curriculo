@@ -3,7 +3,11 @@
 /.pnp
 .pnp.js
 .agent/
+.agents/
 .claude/
+.codex/
+AGENTS.md
+CLAUDE.md
 
 
 # testing
@@ -21,8 +25,17 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# local env files
-.env*.local
+# environment files and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+credentials.json
+service-account*.json
 
 # vercel
 .vercel
