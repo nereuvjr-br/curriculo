@@ -1,7 +1,14 @@
 {
   "name": "curriculo",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "Currículo digital e portfólio técnico de Nereu Vieira Jr.",
   "private": true,
+  "author": "Nereu Vieira Jr.",
+  "homepage": "https://www.nereujr.com.br",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nereuvjr-br/curriculo.git"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -10,7 +17,7 @@
   },
   "dependencies": {
     "lucide-react": "^1.8.0",
-    "next": "16.2.3",
+    "next": "^16.3.0",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
@@ -20,7 +27,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.2.3",
+    "eslint-config-next": "^16.3.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
