@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Globe } from "lucide-react";
-import { profile } from "../../../data";
-import { getContent, hasLocale, languageAlternates, localePath } from "../../../i18n";
+import { getContent, hasLocale, localeInfo, localePath } from "../../../i18n";
+import { absoluteUrl, breadcrumbNode, ids, jsonLd, ogImagePath, pageMetadata, personNode, websiteNode } from "../../../i18n/seo";
 import { LanguageSwitcher } from "../../../language-switcher";
 
 type Params = { lang: string; slug: string };
@@ -18,17 +18,17 @@ export function generateStaticParams({ params }: { params: { lang: string } }): 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { lang, slug } = await params;
   if (!hasLocale(lang)) return {};
-  const { projects, meta } = getContent(lang);
-  const project = projects.find((item) => item.slug === slug);
+  const project = getContent(lang).projects.find((item) => item.slug === slug);
   if (!project) return {};
-  const title = `${project.name} — ${meta.projectTitleSuffix} | ${profile.name}`;
-  const path = `/projetos/${project.slug}`;
-  return {
-    title,
-    description: project.tagline,
-    alternates: { canonical: localePath(lang, path), languages: languageAlternates(path) },
-    openGraph: { title, description: project.tagline, url: localePath(lang, path) },
-  };
+  return pageMetadata({
+    lang,
+    path: `/projetos/${project.slug}`,
+    title: project.seoTitle,
+    description: project.seoDescription,
+    imageAlt: `${project.name} — ${project.tagline}`,
+    slug: project.slug,
+    type: "article",
+  });
 }
 
 export default async function ProjectPage({ params }: { params: Promise<Params> }) {
@@ -40,9 +40,54 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   if (index === -1) notFound();
   const project = projects[index];
   const next = projects[(index + 1) % projects.length];
+  const pageUrl = absoluteUrl(localePath(lang, `/projetos/${project.slug}`));
+  const publicUrl = project.links?.[0]?.href;
 
   return (
     <main className="min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd([
+            websiteNode(),
+            personNode(lang),
+            {
+              "@type": "WebPage",
+              "@id": `${pageUrl}#webpage`,
+              url: pageUrl,
+              name: project.seoTitle,
+              description: project.seoDescription,
+              inLanguage: localeInfo[lang].htmlLang,
+              isPartOf: { "@id": ids.website },
+              about: { "@id": `${pageUrl}#project` },
+              primaryImageOfPage: absoluteUrl(ogImagePath(lang, project.slug)),
+              breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+            },
+            {
+              "@type": publicUrl ? "WebApplication" : "CreativeWork",
+              "@id": `${pageUrl}#project`,
+              name: project.name,
+              headline: project.tagline,
+              description: project.context,
+              abstract: project.tagline,
+              inLanguage: localeInfo[lang].htmlLang,
+              mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
+              author: { "@id": ids.person },
+              creator: { "@id": ids.person },
+              keywords: project.stack.join(", "),
+              ...(publicUrl ? { url: publicUrl, applicationCategory: "BusinessApplication", operatingSystem: "Web" } : { url: pageUrl }),
+              ...(project.status ? { creativeWorkStatus: project.status } : {}),
+            },
+            {
+              ...breadcrumbNode([
+                { name: ui.links.resume, path: localePath(lang) },
+                { name: project.name, path: localePath(lang, `/projetos/${project.slug}`) },
+              ]),
+              "@id": `${pageUrl}#breadcrumb`,
+            },
+          ]),
+        }}
+      />
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto max-w-5xl px-6 py-10 md:py-14">
           <div className="flex flex-wrap items-center justify-between gap-4">

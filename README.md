@@ -35,7 +35,10 @@ O site descreve escopo, arquitetura e entregas técnicas de cada projeto:
 - Três idiomas — português (padrão, na raiz), inglês em `/en` e espanhol em `/es` — com seletor por bandeiras e `hreflang`.
 - Página agregadora de contatos em `/links`.
 - Download de contato em formato vCard.
-- Metadados Open Graph, JSON-LD, sitemap e robots.txt.
+- SEO por página e por idioma: título e descrição próprios, canonical, `hreflang`, Open Graph e Twitter completos (helper `pageMetadata` em `app/i18n/seo.ts`).
+- Imagens de compartilhamento geradas por idioma e por projeto em `/og/<idioma>` e `/og/<idioma>/<projeto>`.
+- Dados estruturados (JSON-LD em `@graph`): `WebSite`, `ProfilePage` + `Person`, `ContactPage`, projetos e `BreadcrumbList`.
+- Sitemap com as versões de cada idioma e data de atualização (`contentUpdatedAt` em `app/data.ts`), robots.txt, manifest e ícones.
 - Google Analytics carregado somente após consentimento.
 - Suporte a preferência de movimento reduzido.
 

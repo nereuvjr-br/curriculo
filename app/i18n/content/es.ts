@@ -2,27 +2,16 @@ import type { Content } from "../types";
 
 const es: Content = {
   meta: {
-    title: "Nereu Vieira Jr. | Especialista en TI y Desarrollador Full Stack",
+    title: "Nereu Vieira Jr. | Especialista en TI y Full Stack",
     description:
-      "Especialista en TI y Desarrollador Full Stack con más de 10 años de experiencia en soporte N3, infraestructura y redes, y desarrollo de sistemas para notarías.",
-    keywords: [
-      "Nereu Vieira Jr",
-      "Soporte N3",
-      "Especialista en TI",
-      "Desarrollador Full Stack",
-      "Infraestructura de redes",
-      "Proxmox",
-      "Python FastAPI",
-      "Next.js",
-      "Sistemas para notarías",
-      "Notificación digital de protesto",
-    ],
+      "Nereu Vieira Jr., Especialista en TI y Desarrollador Full Stack en Brasil: más de 10 años en soporte N3, infraestructura, redes y software seguro para notarías.",
     ogImageAlt: "Nereu Vieira Jr. — Especialista en TI y Desarrollador Full Stack",
-    linksTitle: "Enlaces | Nereu Vieira Jr.",
-    linksDescription: "Contacto, currículum, proyectos y redes profesionales de Nereu Vieira Jr.",
+    linksTitle: "Contacto y enlaces | Nereu Vieira Jr.",
+    linksDescription: "Contacta a Nereu Vieira Jr., Especialista en TI y Desarrollador Full Stack: WhatsApp, correo, LinkedIn, GitHub, currículum en PDF, proyectos y tarjeta vCard.",
     projectTitleSuffix: "Proyecto",
   },
   role: "Especialista en TI · Soporte N3 y Desarrollador Full Stack",
+  jobTitle: "Especialista en TI y Desarrollador Full Stack",
   location: "Campina Grande, PB, Brasil",
   summary:
     "Especialista en TI y Desarrollador Full Stack con más de 10 años de experiencia en soporte N3, infraestructura y redes de entornos críticos. Actualmente diseña y desarrolla sistemas para una notaría: el sitio web institucional, la intranet IntraCart, la plataforma de Notificación Digital de Protesto (Intimação Digital) y DocNexus, para la gestión de actos notariales, con foco en seguridad, registro de auditoría, cumplimiento de las normas (Provimentos) del Consejo Nacional de Justicia (CNJ) y continuidad operativa. Combina la experiencia en operación de infraestructura con arquitectura de software, APIs, automatización e integraciones.",
@@ -67,6 +56,9 @@ const es: Content = {
       context:
         "Plataforma interna que reúne la comunicación, los documentos, la gobernanza y la rutina del equipo de una notaría. Reemplazó la antigua intranet en WordPress y cumple los requisitos de trazabilidad, conservación de registros y seguridad de la información de los Provimentos del CNJ.",
       role: "Arquitecto y Desarrollador Full Stack",
+      seoTitle: "IntraCart: intranet para notaría | Nereu Vieira Jr.",
+      seoDescription:
+        "IntraCart, intranet notarial creada por Nereu Vieira Jr. con FastAPI y Next.js: firma electrónica, auditoría inmutable, acceso único OIDC y capacitación.",
       status: "En producción",
       stack: ["Python", "FastAPI", "PostgreSQL", "Alembic", "Next.js 16", "React 19", "TypeScript", "MinIO", "Ory Hydra (OIDC)", "Docker Compose", "FFmpeg", "OpenAI API"],
       highlights: [
@@ -142,6 +134,9 @@ const es: Content = {
       context:
         "Sistema para la notaría de protestos que reemplaza la entrega física de la notificación por un aviso digital con enlace, validación del deudor y registro de toma de conocimiento, manteniendo la vía física como alternativa. Desarrollado con base en la Lei 9.492/1997 y los Provimentos 149/2023 y 186/2024 del CNJ.",
       role: "Arquitecto y Desarrollador Full Stack",
+      seoTitle: "Notificación Digital de Protesto | Nereu Vieira Jr.",
+      seoDescription:
+        "Plataforma de notificación digital de protesto creada por Nereu Vieira Jr.: avisos por WhatsApp, portal del deudor con verificación de identidad y acuse trazable.",
       status: "En producción",
       links: [{ label: "documentos.koerner.com.br", href: "https://documentos.koerner.com.br" }],
       stack: ["Python", "FastAPI", "PostgreSQL", "Alembic", "MinIO", "Next.js", "React", "TypeScript", "Docker Compose", "WhatsApp Cloud API", "WAHA", "Cloudflare Turnstile"],
@@ -216,6 +211,9 @@ const es: Content = {
       context:
         "Reconstrucción en Next.js del sitio web de la notaría (antes en Framer), con todo el contenido editable por el equipo sin depender de código, SEO regional estructurado y adecuación a la LGPD. También es la puerta de entrada a la Notificación Digital, con orientaciones y alertas contra fraudes.",
       role: "Desarrollador Full Stack",
+      seoTitle: "Sitio web de Koerner Tabelionato | Nereu Vieira Jr.",
+      seoDescription:
+        "Sitio web institucional de Koerner Tabelionato creado por Nereu Vieira Jr.: servicios, e-Notariado, verificación de documentos, edictos y panel administrativo.",
       status: "En producción",
       links: [{ label: "koerner.com.br", href: "https://www.koerner.com.br" }],
       stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Supabase", "PostgreSQL (RLS)", "Zod", "Motion", "pdf-lib", "Docker", "Cloudflare Tunnel"],
@@ -281,6 +279,9 @@ const es: Content = {
       context:
         "Da seguimiento a cada acto entre las áreas de la notaría —dónde está, quién debe actuar, qué impide su avance y el historial completo— con un registro único de clientes y documentos reutilizables. Diseñado para funcionar de forma independiente de la intranet, con instalación propia en otras notarías.",
       role: "Arquitecto de Software y Desarrollador Full Stack",
+      seoTitle: "DocNexus: gestión de actos notariales | Nereu Vieira Jr.",
+      seoDescription:
+        "DocNexus, sistema modular de gestión de actos notariales creado por Nereu Vieira Jr. con FastAPI y Next.js: flujos configurables, expediente documental y auditoría.",
       status: "En desarrollo",
       stack: ["Python 3.13", "FastAPI", "SQLAlchemy 2.0", "Alembic", "PostgreSQL 17", "MinIO", "Authlib (OIDC)", "Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Docker Compose"],
       highlights: [

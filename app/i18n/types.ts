@@ -4,6 +4,9 @@ export type Project = {
   tagline: string;
   context: string;
   role: string;
+  /** Search-result title (≈60 chars) and description (≈140–160 chars). */
+  seoTitle: string;
+  seoDescription: string;
   status?: string;
   /** Public addresses that may be shared; absent for internal projects. */
   links?: readonly { label: string; href: string }[];
@@ -26,13 +29,14 @@ export type Content = {
   meta: {
     title: string;
     description: string;
-    keywords: readonly string[];
     ogImageAlt: string;
     linksTitle: string;
     linksDescription: string;
     projectTitleSuffix: string;
   };
   role: string;
+  /** Plain job title for structured data and image cards (no separators). */
+  jobTitle: string;
   location: string;
   summary: string;
   differentials: readonly { label: string; value: string }[];

@@ -9,3 +9,6 @@ export const profile = {
   github: "https://github.com/nereuvjr-br",
   whatsapp: "https://wa.me/5583986583508",
 } as const;
+
+/** Date of the last content update; used as <lastmod> in the sitemap. Update when the resume changes. */
+export const contentUpdatedAt = "2026-12-09";

@@ -3,12 +3,21 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Globe, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { notFound } from "next/navigation";
 import { profile } from "../data";
-import { getContent, hasLocale, localePath, type Content } from "../i18n";
+import type { Metadata } from "next";
+import { getContent, hasLocale, localeInfo, localePath, type Content } from "../i18n";
+import { absoluteUrl, ids, jsonLd, pageMetadata, personNode, websiteNode } from "../i18n/seo";
 import { GitHubIcon, LinkedInIcon } from "../icons";
 import { LanguageSwitcher } from "../language-switcher";
 import { PrintButton } from "../print-button";
 
 const displayUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params;
+  if (!hasLocale(lang)) return {};
+  const { meta } = getContent(lang);
+  return pageMetadata({ lang, path: "", title: meta.title, description: meta.description, imageAlt: meta.ogImageAlt, type: "profile" });
+}
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -21,28 +30,25 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Person",
-            name: profile.shortName,
-            jobTitle: role,
-            url: profile.website,
-            email: `mailto:${profile.email}`,
-            sameAs: [profile.linkedin, profile.github],
-            knowsAbout: skills.flatMap((group) => group.items),
-            address: {
-              "@type": "PostalAddress",
-              addressLocality: "Campina Grande",
-              addressRegion: "PB",
-              addressCountry: "BR",
+          __html: jsonLd([
+            websiteNode(),
+            {
+              "@type": "ProfilePage",
+              "@id": `${absoluteUrl(localePath(lang))}#profilepage`,
+              url: absoluteUrl(localePath(lang)),
+              name: content.meta.title,
+              description: content.meta.description,
+              inLanguage: localeInfo[lang].htmlLang,
+              isPartOf: { "@id": ids.website },
+              mainEntity: { "@id": ids.person },
+              about: { "@id": ids.person },
+              hasPart: projects.map((project) => ({ "@id": `${absoluteUrl(localePath(lang, `/projetos/${project.slug}`))}#project` })),
             },
-            description: summary,
-            inLanguage: lang,
-          }),
+            personNode(lang),
+          ]),
         }}
       />
 
-      <PrintResume content={content} />
 
       <div className="no-print">
         {/* Header */}
@@ -54,8 +60,11 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                   NJ
                 </div>
                 <div>
-                  <h1 className="text-3xl font-semibold text-ink md:text-5xl">{profile.name}</h1>
-                  <p className="mt-2 text-base font-medium text-accent md:text-lg">{role}</p>
+                  <h1>
+                    <span className="block text-3xl font-semibold text-ink md:text-5xl">{profile.name}</span>
+                    <span className="sr-only"> — </span>
+                    <span className="mt-2 block text-base font-medium text-accent md:text-lg">{role}</span>
+                  </h1>
                   <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500">
                     <MapPin size={15} aria-hidden="true" /> {location}
                   </p>
@@ -129,7 +138,11 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                   <article key={project.slug} className="card p-6 md:p-8">
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                       <div>
-                        <h3 className="text-xl font-semibold text-ink">{project.name}</h3>
+                        <h3 className="text-xl font-semibold text-ink">
+                          <Link href={localePath(lang, `/projetos/${project.slug}`)} className="hover:text-accent">
+                            {project.name}
+                          </Link>
+                        </h3>
                         <p className="mt-1 text-sm font-medium text-accent">{project.role}</p>
                       </div>
                       {project.status && (
@@ -175,6 +188,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                         className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-accent hover:text-blue-800"
                       >
                         {ui.technicalDetails}
+                        <span className="sr-only">: {project.name}</span>
                         <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                       </Link>
                     </div>
@@ -279,6 +293,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           </div>
         </footer>
       </div>
+
+      <PrintResume content={content} />
     </main>
   );
 }
@@ -292,7 +308,7 @@ function PrintResume({ content }: { content: Content }) {
     <div id="print-resume" className="hidden text-black">
       <header className="flex items-start justify-between gap-6 border-b-2 border-black pb-3">
         <div>
-          <h1 className="text-[22pt] font-bold leading-none tracking-tight">{profile.name}</h1>
+          <p className="text-[22pt] font-bold leading-none tracking-tight">{profile.name}</p>
           <p className="mt-1.5 text-[11pt] font-semibold text-[#1d4ed8]">{role}</p>
         </div>
         <div className="flex items-start gap-3">
@@ -327,9 +343,9 @@ function PrintResume({ content }: { content: Content }) {
           {projects.map((project) => (
             <div key={project.slug} className="print-avoid-break">
               <div className="flex items-baseline justify-between gap-4">
-                <h3 className="text-[10.5pt] font-bold">
+                <p className="text-[10.5pt] font-bold">
                   {project.name} <span className="font-normal text-[#334155]">— {project.role}</span>
-                </h3>
+                </p>
                 {project.status && <span className="shrink-0 text-[8.5pt] font-semibold">{project.status}</span>}
               </div>
               <p className="italic text-[#334155]">
@@ -352,9 +368,9 @@ function PrintResume({ content }: { content: Content }) {
           {experiences.map((experience) => (
             <div key={experience.company} className="print-avoid-break">
               <div className="flex items-baseline justify-between gap-4">
-                <h3 className="text-[10.5pt] font-bold">
+                <p className="text-[10.5pt] font-bold">
                   {experience.role} <span className="font-normal text-[#334155]">— {experience.company}</span>
-                </h3>
+                </p>
                 <span className="shrink-0 text-[8.5pt] font-semibold">{experience.period}</span>
               </div>
               <ul className="mt-0.5 list-disc pl-4">
@@ -385,9 +401,9 @@ function PrintSection({
 }) {
   return (
     <section className={`mt-3.5 ${keepTogether ? "print-avoid-break" : ""}`}>
-      <h2 className="mb-1.5 border-b border-[#94a3b8] pb-0.5 text-[9pt] font-bold uppercase tracking-[0.14em] text-[#1d4ed8]">
+      <p className="mb-1.5 border-b border-[#94a3b8] pb-0.5 text-[9pt] font-bold uppercase tracking-[0.14em] text-[#1d4ed8]">
         {title}
-      </h2>
+      </p>
       {children}
     </section>
   );

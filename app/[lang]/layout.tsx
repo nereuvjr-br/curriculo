@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { Geist, Geist_Mono } from "next/font/google";
 import { AnalyticsConsent } from "../analytics-consent";
 import { profile } from "../data";
-import { getContent, hasLocale, languageAlternates, localeInfo, localePath, locales } from "../i18n";
+import { getContent, hasLocale, localeInfo, locales } from "../i18n";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -24,36 +24,29 @@ export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { lang } = await params;
-  if (!hasLocale(lang)) return {};
-  const { meta } = getContent(lang);
-  return {
-    metadataBase: new URL(profile.website),
-    title: meta.title,
-    description: meta.description,
-    keywords: [...meta.keywords],
-    authors: [{ name: profile.shortName, url: profile.website }],
-    alternates: { canonical: localePath(lang), languages: languageAlternates() },
-    openGraph: {
-      title: meta.title,
-      description: meta.description,
-      url: localePath(lang),
-      siteName: profile.name,
-      locale: localeInfo[lang].ogLocale,
-      alternateLocale: locales.filter((l) => l !== lang).map((l) => localeInfo[l].ogLocale),
-      type: "website",
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: meta.ogImageAlt }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: meta.title,
-      description: meta.description,
-      images: ["/opengraph-image"],
-    },
-    robots: { index: true, follow: true },
-  };
-}
+export const viewport: Viewport = {
+  themeColor: "#0b1324",
+  colorScheme: "light",
+};
+
+/** Shared by every page; each page adds its own title, description, canonical, Open Graph and Twitter. */
+export const metadata: Metadata = {
+  metadataBase: new URL(profile.website),
+  applicationName: profile.name,
+  authors: [{ name: profile.name, url: profile.website }],
+  creator: profile.name,
+  formatDetection: { telephone: false, email: false, address: false },
+  icons: {
+    icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/icon", type: "image/png", sizes: "512x512" }],
+    apple: [{ url: "/apple-icon", type: "image/png", sizes: "180x180" }],
+  },
+  manifest: "/manifest.webmanifest",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+};
 
 export default async function RootLayout({ children, params }: Props & { children: React.ReactNode }) {
   const { lang } = await params;

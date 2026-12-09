@@ -1,19 +1,17 @@
 import type { MetadataRoute } from "next";
-import { profile } from "./data";
+import { contentUpdatedAt } from "./data";
 import { defaultLocale, getContent, languageAlternates, localePath, locales } from "./i18n";
-
-const absolute = (path: string) => new URL(path, profile.website).toString();
+import { absoluteUrl } from "./i18n/seo";
 
 function entry(path: string, priority: number): MetadataRoute.Sitemap {
   const languages = Object.fromEntries(
-    Object.entries(languageAlternates(path))
-      .filter(([key]) => key !== "x-default")
-      .map(([key, value]) => [key, absolute(value)]),
+    Object.entries(languageAlternates(path)).map(([key, value]) => [key, absoluteUrl(value)]),
   );
   return locales.map((locale) => ({
-    url: absolute(localePath(locale, path)),
+    url: absoluteUrl(localePath(locale, path)),
+    lastModified: contentUpdatedAt,
     changeFrequency: "monthly",
-    priority: locale === defaultLocale ? priority : priority - 0.1,
+    priority: locale === defaultLocale ? priority : Math.round((priority - 0.1) * 10) / 10,
     alternates: { languages },
   }));
 }

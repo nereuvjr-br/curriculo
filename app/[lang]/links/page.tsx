@@ -4,7 +4,8 @@ import type { Metadata } from "next";
 import { ArrowUpRight, Download, FileText, FolderKanban, Mail, MapPin, MessageCircle } from "lucide-react";
 import { notFound } from "next/navigation";
 import { profile } from "../../data";
-import { getContent, hasLocale, languageAlternates, localePath, type Locale, type Content } from "../../i18n";
+import { getContent, hasLocale, localeInfo, localePath, type Locale, type Content } from "../../i18n";
+import { absoluteUrl, breadcrumbNode, ids, jsonLd, pageMetadata, personNode, websiteNode } from "../../i18n/seo";
 import { GitHubIcon, LinkedInIcon } from "../../icons";
 import { LanguageSwitcher } from "../../language-switcher";
 
@@ -14,12 +15,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const { meta } = getContent(lang);
-  return {
+  return pageMetadata({
+    lang,
+    path: "/links",
     title: meta.linksTitle,
     description: meta.linksDescription,
-    alternates: { canonical: localePath(lang, "/links"), languages: languageAlternates("/links") },
-    openGraph: { url: localePath(lang, "/links"), title: meta.linksTitle, description: meta.linksDescription },
-  };
+    imageAlt: meta.ogImageAlt,
+  });
 }
 
 type LinkItem = {
@@ -87,11 +89,39 @@ function buildLinks(lang: Locale, t: Content["ui"]["links"]): LinkItem[] {
 export default async function LinksPage({ params }: Props) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const { role, location, ui } = getContent(lang);
+  const { role, location, ui, meta, projects } = getContent(lang);
+  const pageUrl = absoluteUrl(localePath(lang, "/links"));
   const links = buildLinks(lang, ui.links);
 
   return (
     <main className="flex min-h-screen flex-col items-center px-5 py-14">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd([
+            websiteNode(),
+            personNode(lang),
+            {
+              "@type": "ContactPage",
+              "@id": `${pageUrl}#webpage`,
+              url: pageUrl,
+              name: meta.linksTitle,
+              description: meta.linksDescription,
+              inLanguage: localeInfo[lang].htmlLang,
+              isPartOf: { "@id": ids.website },
+              mainEntity: { "@id": ids.person },
+              breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+            },
+            {
+              ...breadcrumbNode([
+                { name: ui.links.resume, path: localePath(lang) },
+                { name: ui.nav.contact, path: localePath(lang, "/links") },
+              ]),
+              "@id": `${pageUrl}#breadcrumb`,
+            },
+          ]),
+        }}
+      />
       <div className="w-full max-w-md animate-reveal">
         <div className="mb-10 flex justify-center">
           <LanguageSwitcher locale={lang} path="/links" label={ui.languageLabel} />
@@ -159,6 +189,27 @@ export default async function LinksPage({ params }: Props) {
             );
           })}
         </ul>
+
+        <section aria-labelledby="projetos-links" className="mt-10">
+          <h2 id="projetos-links" className="section-title mb-3">{ui.sections.projects}</h2>
+          <ul className="divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white">
+            {projects.map((project) => (
+              <li key={project.slug}>
+                <Link
+                  href={localePath(lang, `/projetos/${project.slug}`)}
+                  className="group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-slate-50"
+                >
+                  <FolderKanban size={18} className="shrink-0 text-slate-400 group-hover:text-accent" aria-hidden="true" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold text-ink">{project.name}</span>
+                    <span className="block truncate text-xs text-slate-500">{project.tagline}</span>
+                  </span>
+                  <ArrowUpRight size={16} className="shrink-0 text-slate-400" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <div className="mt-12 flex flex-col items-center gap-2">
           <Image

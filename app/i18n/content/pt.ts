@@ -2,27 +2,16 @@ import type { Content } from "../types";
 
 const pt: Content = {
   meta: {
-    title: "Nereu Vieira Jr. | Especialista em TI e Desenvolvedor Full Stack",
+    title: "Nereu Vieira Jr. | Especialista em TI e Full Stack",
     description:
-      "Especialista em TI e Desenvolvedor Full Stack com mais de 10 anos de experiência em suporte N3, infraestrutura e redes, e desenvolvimento de sistemas para cartórios.",
-    keywords: [
-      "Nereu Vieira Jr",
-      "Suporte N3",
-      "Especialista em TI",
-      "Desenvolvedor Full Stack",
-      "Infraestrutura de Redes",
-      "Proxmox",
-      "Python FastAPI",
-      "Next.js",
-      "Sistemas para cartório",
-      "Intimação digital de protesto",
-    ],
+      "Nereu Vieira Jr., Especialista em TI e Desenvolvedor Full Stack em Campina Grande-PB: 10+ anos em suporte N3, infraestrutura, redes e sistemas para cartórios.",
     ogImageAlt: "Nereu Vieira Jr. — Especialista em TI e Desenvolvedor Full Stack",
-    linksTitle: "Links | Nereu Vieira Jr.",
-    linksDescription: "Contato, currículo, projetos e redes profissionais de Nereu Vieira Jr.",
+    linksTitle: "Contato e links | Nereu Vieira Jr.",
+    linksDescription: "Fale com Nereu Vieira Jr., Especialista em TI e Desenvolvedor Full Stack: WhatsApp, e-mail, LinkedIn, GitHub, currículo em PDF, projetos e cartão vCard.",
     projectTitleSuffix: "Projeto",
   },
   role: "Especialista em TI · Suporte N3 e Desenvolvedor Full Stack",
+  jobTitle: "Especialista em TI e Desenvolvedor Full Stack",
   location: "Campina Grande, PB",
   summary:
     "Especialista em TI e Desenvolvedor Full Stack com mais de 10 anos de experiência em suporte N3, infraestrutura e redes de ambientes críticos. Atualmente projeta e desenvolve sistemas para cartório — o site institucional, a intranet IntraCart, a plataforma de Intimação Digital de protesto e o DocNexus, de gestão de atos — com foco em segurança, trilha de auditoria, conformidade com os Provimentos do CNJ e continuidade operacional. Combina a vivência em operação de infraestrutura com arquitetura de software, APIs, automação e integrações.",
@@ -67,6 +56,9 @@ const pt: Content = {
       context:
         "Plataforma interna que reúne comunicação, documentos, governança e rotina da equipe de um cartório. Substituiu a antiga intranet em WordPress e atende às exigências de rastreabilidade, guarda de registros e segurança da informação dos Provimentos do CNJ.",
       role: "Arquiteto e Desenvolvedor Full Stack",
+      seoTitle: "IntraCart: intranet para cartório | Nereu Vieira Jr.",
+      seoDescription:
+        "IntraCart, intranet de cartório criada por Nereu Vieira Jr. com FastAPI e Next.js: assinatura eletrônica, auditoria imutável, login único OIDC e treinamentos.",
       status: "Em produção",
       stack: ["Python", "FastAPI", "PostgreSQL", "Alembic", "Next.js 16", "React 19", "TypeScript", "MinIO", "Ory Hydra (OIDC)", "Docker Compose", "FFmpeg", "OpenAI API"],
       highlights: [
@@ -142,6 +134,9 @@ const pt: Content = {
       context:
         "Sistema para o tabelionato de protesto que substitui a entrega física da intimação por um aviso digital com link, validação do devedor e registro de ciência, mantendo a via física como alternativa. Desenvolvido com base na Lei 9.492/1997 e nos Provimentos 149/2023 e 186/2024 do CNJ.",
       role: "Arquiteto e Desenvolvedor Full Stack",
+      seoTitle: "Intimação Digital de Protesto | Nereu Vieira Jr.",
+      seoDescription:
+        "Plataforma de intimação digital de protesto criada por Nereu Vieira Jr.: aviso por WhatsApp, portal do devedor com validação de identidade e ciência rastreável.",
       status: "Em produção",
       links: [{ label: "documentos.koerner.com.br", href: "https://documentos.koerner.com.br" }],
       stack: ["Python", "FastAPI", "PostgreSQL", "Alembic", "MinIO", "Next.js", "React", "TypeScript", "Docker Compose", "WhatsApp Cloud API", "WAHA", "Cloudflare Turnstile"],
@@ -216,6 +211,9 @@ const pt: Content = {
       context:
         "Reconstrução em Next.js do site do cartório (antes em Framer), com todo o conteúdo editável pela equipe sem depender de código, SEO regional estruturado e adequação à LGPD. Também é a porta de entrada da Intimação Digital, com orientações e alerta contra golpes.",
       role: "Desenvolvedor Full Stack",
+      seoTitle: "Site do Koerner Tabelionato | Nereu Vieira Jr.",
+      seoDescription:
+        "Site institucional do Koerner Tabelionato desenvolvido por Nereu Vieira Jr.: serviços, e-Notariado, verificação de documentos, editais e painel administrativo.",
       status: "Em produção",
       links: [{ label: "koerner.com.br", href: "https://www.koerner.com.br" }],
       stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Supabase", "PostgreSQL (RLS)", "Zod", "Motion", "pdf-lib", "Docker", "Cloudflare Tunnel"],
@@ -281,6 +279,9 @@ const pt: Content = {
       context:
         "Acompanha cada ato entre os setores do cartório — onde está, quem deve agir, o que impede o avanço e o histórico completo — com cadastro único de clientes e documentos reaproveitáveis. Projetado para funcionar de forma independente da intranet, com instalação própria em outros cartórios.",
       role: "Arquiteto de Software e Desenvolvedor Full Stack",
+      seoTitle: "DocNexus: gestão de atos cartorários | Nereu Vieira Jr.",
+      seoDescription:
+        "DocNexus, sistema modular de gestão de atos cartorários criado por Nereu Vieira Jr. com FastAPI e Next.js: fluxos configuráveis, dossiê documental e auditoria.",
       status: "Em desenvolvimento",
       stack: ["Python 3.13", "FastAPI", "SQLAlchemy 2.0", "Alembic", "PostgreSQL 17", "MinIO", "Authlib (OIDC)", "Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Docker Compose"],
       highlights: [
