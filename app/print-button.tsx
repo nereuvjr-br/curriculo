@@ -7,9 +7,9 @@ export function PrintButton() {
     <button
       type="button"
       onClick={() => window.print()}
-      className="flex items-center gap-2 bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 px-6 py-3 rounded-xl font-bold transition-all border border-blue-500/20 group"
+      className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:text-ink"
     >
-      <Download size={20} className="group-hover:translate-y-0.5 transition-transform" />
+      <Download size={17} aria-hidden="true" />
       Baixar PDF
     </button>
   );

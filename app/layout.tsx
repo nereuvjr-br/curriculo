@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.nereujr.com.br"),
-  title: "Nereu Vieira Jr | Suporte N3 & Desenvolvedor",
+  title: "Nereu Vieira Jr. | Especialista em TI e Desenvolvedor Full Stack",
   description:
-    "Especialista em TI e Desenvolvedor Full Stack da LinkVitrini, com mais de 10 anos de experiência em suporte N3, infraestrutura, redes e soluções SaaS.",
+    "Especialista em TI e Desenvolvedor Full Stack com mais de 10 anos de experiência em suporte N3, infraestrutura e redes, e desenvolvimento de sistemas para cartórios.",
   keywords: [
     "Nereu Vieira Jr",
     "Suporte N3",
@@ -26,25 +26,27 @@ export const metadata: Metadata = {
     "Infraestrutura de Redes",
     "Proxmox",
     "Alta Disponibilidade",
-    "IA Generativa",
-    "Desenvolvedor Python Next.js",
-    "Open Source Estratégico"
+    "Desenvolvedor Full Stack",
+    "Python FastAPI",
+    "Next.js",
+    "Sistemas para cartório",
+    "Intimação digital de protesto"
   ],
   authors: [{ name: "Nereu Vieira Jr", url: "https://www.nereujr.com.br" }],
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Nereu Vieira Jr | Suporte N3 & Desenvolvedor",
-    description: "Desenvolvedor Full Stack da LinkVitrini e especialista em TI, infraestrutura e suporte N3.",
+    title: "Nereu Vieira Jr. | Especialista em TI e Desenvolvedor Full Stack",
+    description: "Especialista em TI, suporte N3 e infraestrutura, e Desenvolvedor Full Stack de sistemas para cartórios.",
     url: "https://www.nereujr.com.br",
-    siteName: "Nereu Jr Resume",
+    siteName: "Nereu Vieira Jr.",
     locale: "pt_BR",
     type: "website",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Nereu Vieira Jr — Especialista em TI" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nereu Vieira Jr | Suporte N3 & Desenvolvedor",
-    description: "Especialista em suporte N3, infraestrutura, redes, automação e desenvolvimento de soluções.",
+    title: "Nereu Vieira Jr. | Especialista em TI e Desenvolvedor Full Stack",
+    description: "Especialista em TI, suporte N3 e infraestrutura, e Desenvolvedor Full Stack de sistemas para cartórios.",
     images: ["/opengraph-image"],
   },
   robots: {

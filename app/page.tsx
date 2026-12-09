@@ -1,361 +1,261 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, Phone, MapPin, MessageCircle, Server, Code, Cloud, ExternalLink, ShoppingBag } from "lucide-react";
-import { experiences, featuredProject, professionalSummary, profile } from "./data";
+import { ArrowRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import {
+  differentials,
+  experiences,
+  languages,
+  professionalSummary,
+  profile,
+  projects,
+  skills,
+} from "./data";
+import { GitHubIcon, LinkedInIcon } from "./icons";
 import { PrintButton } from "./print-button";
+
+const displayUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen selection:bg-blue-500/30">
-      
-      {/* JSON-LD Structured Data for Person/Resume */}
+    <main className="relative min-h-screen">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Person",
-            "name": profile.shortName,
-            "jobTitle": "Especialista em TI, Suporte N3 e Desenvolvedor de Soluções",
-            "url": profile.website,
-            "sameAs": [profile.linkedin, profile.github],
-            "address": {
+            name: profile.shortName,
+            jobTitle: profile.role,
+            url: profile.website,
+            email: `mailto:${profile.email}`,
+            sameAs: [profile.linkedin, profile.github],
+            knowsAbout: skills.flatMap((group) => group.items),
+            address: {
               "@type": "PostalAddress",
-              "addressLocality": "Campina Grande",
-              "addressRegion": "PB",
-              "addressCountry": "BR"
+              addressLocality: "Campina Grande",
+              addressRegion: "PB",
+              addressCountry: "BR",
             },
-            "description": "Especialista em suporte N3, infraestrutura crítica, redes, automação e desenvolvimento de soluções."
-          })
+            description: professionalSummary,
+          }),
         }}
       />
 
-      {/* ========================================== */}
-      {/* DEDICATED PRINT LAYOUT (PDF ONLY)         */}
-      {/* ========================================== */}
-      <div id="dedicated-print-resume" className="hidden print:block font-sans text-black p-0 m-0 max-w-[210mm] mx-auto print:py-6">
-        {/* Print Header */}
-        <header className="border-b-[3px] border-black pb-4 mb-6 flex justify-between items-start">
-          <div>
-            <h1 className="text-4xl font-black uppercase tracking-tighter leading-none mb-2">Nereu Vieira Jr.</h1>
-            <p className="text-lg font-bold text-gray-800 uppercase tracking-tight">Especialista em TI | Suporte N3 e Desenvolvedor</p>
-          </div>
-          <div className="flex items-start gap-4 text-right">
-            <div className="text-sm font-medium leading-tight">
-              <p>Campina Grande, PB</p>
-              <p>(83) 98658-3508</p>
-              <p>contato@nereujr.com.br</p>
-              <p>linkedin.com/in/nereu-vieira-jr-b8680538a</p>
-              <p>github.com/nereuvjr-br</p>
-              <p className="font-bold underline mt-1">nereujr.com.br</p>
+      <PrintResume />
+
+      <div className="no-print">
+        {/* Header */}
+        <header className="border-b border-slate-200 bg-white">
+          <div className="mx-auto max-w-6xl px-6 py-10 md:py-14">
+            <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+              <div className="flex items-start gap-5">
+                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-ink text-xl font-semibold tracking-tight text-white md:h-20 md:w-20 md:text-2xl">
+                  NJ
+                </div>
+                <div>
+                  <h1 className="text-3xl font-semibold text-ink md:text-5xl">{profile.name}</h1>
+                  <p className="mt-2 text-base font-medium text-accent md:text-lg">{profile.role}</p>
+                  <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500">
+                    <MapPin size={15} aria-hidden="true" /> {profile.location}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href={profile.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
+                >
+                  <MessageCircle size={17} aria-hidden="true" /> WhatsApp
+                </a>
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:border-slate-300 hover:text-ink"
+                >
+                  <LinkedInIcon />
+                </a>
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:border-slate-300 hover:text-ink"
+                >
+                  <GitHubIcon />
+                </a>
+                <PrintButton />
+              </div>
             </div>
-            <div className="flex flex-col items-center">
-              <Image
-                src="/qr-website.png"
-                width={150}
-                height={150}
-                alt="QR Code Website" 
-                className="w-16 h-16 border border-black p-1"
-              />
-              <span className="text-[8px] font-black uppercase mt-1">Versão Digital</span>
-            </div>
+
+            <nav aria-label="Seções" className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-slate-100 pt-5 text-sm font-medium text-slate-500">
+              <a href="#resumo" className="hover:text-ink">Resumo</a>
+              <a href="#projetos" className="hover:text-ink">Projetos</a>
+              <a href="#experiencia" className="hover:text-ink">Experiência</a>
+              <a href="#competencias" className="hover:text-ink">Competências</a>
+              <Link href="/links" className="hover:text-ink">Contato</Link>
+            </nav>
           </div>
         </header>
 
-        <div className="flex justify-between gap-8">
-          {/* Main Column (Print) */}
-          <div className="flex-1 w-2/3 space-y-8">
-            <section>
-              <h2 className="text-lg font-black uppercase border-b-2 border-black mb-3">Resumo Profissional</h2>
-              <p className="text-sm leading-relaxed text-justify">
-                {professionalSummary}
-              </p>
+        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-12 lg:grid-cols-12 lg:gap-12">
+          {/* Main column */}
+          <div className="space-y-14 lg:col-span-8">
+            <section id="resumo" className="animate-reveal scroll-mt-8">
+              <h2 className="section-title mb-5">Resumo profissional</h2>
+              <p className="text-[17px] leading-relaxed text-slate-700">{professionalSummary}</p>
+              <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {differentials.map((item) => (
+                  <div key={item.label} className="card px-4 py-4">
+                    <dt className="text-xs font-medium text-slate-500">{item.label}</dt>
+                    <dd className="mt-1 text-lg font-semibold text-ink">{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
             </section>
 
-            <section>
-              <h2 className="text-lg font-black uppercase border-b-2 border-black mb-3">Projeto Atual</h2>
-              <div className="border-l-4 border-black pl-4 py-1">
-                <div className="flex justify-between items-start">
-                  <h3 className="font-black text-base">{featuredProject.name}</h3>
-                  <span className="text-[10px] font-bold">linkvitrini.com.br</span>
-                </div>
-                <p className="text-xs font-bold text-gray-700 mb-2">{featuredProject.role}</p>
-                <p className="text-sm mb-2">{featuredProject.description}</p>
-                <ul className="text-[10pt] leading-snug space-y-0.5 list-disc list-inside">
-                  {featuredProject.printHighlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
-                </ul>
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black uppercase border-b-2 border-black mb-3">Experiência Profissional</h2>
-                <div className="space-y-4">
-                  {experiences.map((experience) => (
-                    <div key={experience.company}>
-                      <div className="flex justify-between items-start mb-0.5">
-                        <h3 className="font-black text-sm uppercase">{experience.company}</h3>
-                        <span className="text-[10px] font-bold">{experience.period}</span>
-                      </div>
-                      <p className="text-[11px] font-bold text-gray-700 mb-1">{experience.role}</p>
-                      <ul className="text-[10pt] leading-snug space-y-0.5 list-disc list-inside">
-                        {experience.printItems.map((item) => <li key={item}>{item}</li>)}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-            </section>
-          </div>
-
-          {/* Sidebar Column (Print) */}
-          <div className="w-1/3 space-y-8">
-            <section>
-              <h2 className="text-lg font-black uppercase border-b-2 border-black mb-3">Competências</h2>
-              <ul className="text-sm space-y-2">
-                <li><strong>Desenvolvimento Full Stack:</strong> Next.js, React, TypeScript, Python, APIs e interfaces responsivas.</li>
-                <li><strong>Produtos SaaS:</strong> Autenticação, multi-tenancy, assinaturas, checkout, analytics e painéis administrativos.</li>
-                <li><strong>Infraestrutura e Redes:</strong> Linux, Windows Server, Proxmox, pfSense, VPNs, backups e alta disponibilidade.</li>
-                <li><strong>Integrações e Dados:</strong> Supabase, PostgreSQL, Prisma, Redis, Efí Bank, Melhor Envio e Cloudflare.</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black uppercase border-b-2 border-black mb-3">Idiomas</h2>
-              <div className="flex justify-between text-sm">
-                <span>Português</span>
-                <span className="font-bold">Nativo</span>
-              </div>
-              <div className="flex justify-between text-sm">
-                <span>Inglês</span>
-                <span className="font-bold whitespace-nowrap">Técnico (leitura)</span>
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-lg font-black uppercase border-b-2 border-black mb-3">Diferenciais</h2>
-              <ul className="text-sm space-y-1">
-                <li>✦ 10+ anos de experiência</li>
-                <li>✦ Alta disponibilidade 24/7</li>
-                <li>✦ Open Source estratégico</li>
-                <li>✦ Desenvolvimento de soluções</li>
-                <li>✦ Ambientes críticos</li>
-              </ul>
-            </section>
-          </div>
-        </div>
-      </div>
-
-      {/* ========================================== */}
-      {/* WEB INTERACTIVE LAYOUT (NO-PRINT)          */}
-      {/* ========================================== */}
-      <div className="no-print">
-        {/* Background Layer */}
-        <div className="mesh-bg" aria-hidden="true" />
-        
-        {/* Hero */}
-        <section className="relative pt-24 pb-16 px-6 overflow-hidden text-center">
-          <div className="max-w-4xl mx-auto animate-reveal flex flex-col items-center">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-medium mb-6">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
-              </span>
-              Disponível para novos desafios
-            </div>
-            
-            <h1 className="text-fluid-h1 font-black text-white mb-4 leading-tight tracking-tight uppercase relative">
-              <span className="relative inline-block">
-                Nereu
-                <div className="absolute -inset-1 bg-blue-500/20 blur-2xl rounded-full opacity-50" aria-hidden="true"></div>
-              </span> <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400 relative inline-block">
-                Vieira Jr.
-                <div className="absolute -inset-1 bg-cyan-500/20 blur-2xl rounded-full opacity-50" aria-hidden="true"></div>
-              </span>
-            </h1>
-            
-            <p className="text-xl md:text-2xl text-gray-400 font-medium mb-3 max-w-3xl mx-auto">
-              Especialista em Infraestrutura <span className="text-white">·</span> Redes <span className="text-white">·</span> Alta Disponibilidade
-            </p>
-            <p className="text-lg md:text-xl text-blue-400 font-semibold mb-8 max-w-2xl mx-auto uppercase tracking-wide">
-              Suporte N3 e Desenvolvedor de Soluções
-            </p>
-
-            <Link href="/projetos/linkvitrini" className="group mb-8 flex w-full max-w-xl items-center gap-4 rounded-2xl border border-blue-500/30 bg-blue-500/10 p-4 text-left transition-all hover:-translate-y-0.5 hover:border-blue-400/60 hover:bg-blue-500/15">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-500 text-black">
-                <ShoppingBag size={24} />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-[10px] font-black uppercase tracking-[0.18em] text-blue-400">Projeto em destaque</span>
-                <strong className="block text-lg text-white">LinkVitrini · Plataforma SaaS</strong>
-                <span className="block text-xs text-gray-400">Conheça a arquitetura e o trabalho Full Stack</span>
-              </span>
-              <span className="text-xl text-blue-400 transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
-            </Link>
-            
-            <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-400 mb-10">
-              <span className="flex items-center gap-2">
-                <MapPin size={18} className="text-blue-500" />
-                Campina Grande, PB
-              </span>
-              <a href="mailto:contato@nereujr.com.br" className="flex items-center gap-2 hover:text-white transition-colors group">
-                <Mail size={18} className="text-blue-500 group-hover:scale-110 transition-transform" />
-                contato@nereujr.com.br
-              </a>
-              <a href="tel:+5583986583508" className="flex items-center gap-2 hover:text-white transition-colors group">
-                <Phone size={18} className="text-blue-500 group-hover:scale-110 transition-transform" />
-                (83) 98658-3508
-              </a>
-            </div>
-
-            <p className="text-xs text-gray-500 mb-8 italic max-w-md mx-auto text-center opacity-70">
-              * Canal preferencial de contato: WhatsApp. Ligações convencionais podem não ser atendidas devido ao volume de spam.
-            </p>
-            
-            <div className="flex flex-wrap justify-center items-center gap-4">
-              <a href="https://wa.me/5583986583508" target="_blank" rel="noopener noreferrer" className="group flex items-center gap-2 bg-white text-black px-6 py-3 rounded-xl font-bold transition-all hover:bg-blue-50">
-                <MessageCircle size={20} />
-                WhatsApp
-                <span className="group-hover:translate-x-1 transition-transform">→</span>
-              </a>
-              <div className="flex gap-4">
-                <a href="https://www.linkedin.com/in/nereu-vieira-jr-b8680538a/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center w-14 h-14 rounded-xl glass glass-hover text-gray-400 hover:text-blue-400" aria-label="LinkedIn">
-                  <svg viewBox="0 0 24 24" width={24} height={24} fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-                </a>
-                <a href="https://github.com/nereuvjr-br" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center w-14 h-14 rounded-xl glass glass-hover text-gray-400 hover:text-white" aria-label="GitHub">
-                  <svg viewBox="0 0 24 24" width={24} height={24} fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                </a>
-              </div>
-              <PrintButton />
-            </div>
-
-            <div className="mt-16 animate-bounce opacity-50 flex flex-col items-center gap-2">
-              <span className="text-[10px] uppercase tracking-widest font-bold text-blue-500/50">Explorar</span>
-              <div className="w-px h-12 bg-gradient-to-b from-blue-500/50 to-transparent"></div>
-            </div>
-          </div>
-        </section>
-
-        <div className="max-w-4xl mx-auto px-6 py-12 space-y-24 mb-24">
-          {/* Resumo */}
-          <section className="animate-reveal stagger-1">
-            <h2 className="text-fluid-h2 font-bold text-white mb-6 flex items-center gap-3">
-              <span className="w-8 h-px bg-blue-500/50"></span>
-              Resumo Profissional
-            </h2>
-            <p className="text-gray-400 leading-relaxed text-lg max-w-prose">
-              {professionalSummary}
-            </p>
-          </section>
-
-          <section className="animate-reveal stagger-2">
-            <h2 className="text-fluid-h2 font-bold text-white mb-8 flex items-center gap-3">
-              <span className="w-8 h-px bg-blue-500/50"></span>
-              Projeto em Destaque
-            </h2>
-            <article className="glass glass-hover rounded-3xl border border-blue-500/20 p-8 md:p-10 relative overflow-hidden">
-              <div className="relative z-10">
-                <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
-                  <div>
-                    <div className="mb-3 flex items-center gap-3">
-                      <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400">
-                        <ShoppingBag size={24} />
-                      </span>
+            <section id="projetos" className="scroll-mt-8">
+              <h2 className="section-title mb-5">Projetos</h2>
+              <div className="space-y-5">
+                {projects.map((project) => (
+                  <article key={project.slug} className="card p-6 md:p-8">
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                       <div>
-                        <h3 className="text-3xl font-black text-white">{featuredProject.name}</h3>
-                        <p className="text-sm font-semibold text-blue-400">{featuredProject.role}</p>
+                        <h3 className="text-xl font-semibold text-ink">{project.name}</h3>
+                        <p className="mt-1 text-sm font-medium text-accent">{project.role}</p>
                       </div>
+                      {project.status && (
+                        <span className="w-fit rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent">
+                          {project.status}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-4 font-medium text-slate-800">{project.tagline}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">{project.context}</p>
+                    <ul className="mt-5 grid gap-x-6 gap-y-2.5 md:grid-cols-2">
+                      {project.highlights.map((highlight) => (
+                        <li key={highlight} className="flex gap-2.5 text-sm leading-relaxed text-slate-600">
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                          {highlight}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-6 flex flex-col gap-4 border-t border-slate-100 pt-5 sm:flex-row sm:items-end sm:justify-between">
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.stack.map((tech) => (
+                          <span key={tech} className="chip">{tech}</span>
+                        ))}
+                      </div>
+                      <Link
+                        href={`/projetos/${project.slug}`}
+                        className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-accent hover:text-blue-800"
+                      >
+                        Detalhes técnicos
+                        <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section id="experiencia" className="scroll-mt-8">
+              <h2 className="section-title mb-6">Experiência profissional</h2>
+              <ol className="relative space-y-10 border-l border-slate-200 pl-6">
+                {experiences.map((experience) => (
+                  <li key={experience.company} className="relative">
+                    <span className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-accent ring-1 ring-slate-200" aria-hidden="true" />
+                    <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                      <h3 className="text-lg font-semibold text-ink">{experience.role}</h3>
+                      <span className="text-sm font-medium tabular-nums text-slate-500">{experience.period}</span>
+                    </div>
+                    <p className="text-sm font-medium text-accent">{experience.company}</p>
+                    <ul className="mt-3 space-y-2">
+                      {experience.items.map((item) => (
+                        <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-slate-600">
+                          <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400" aria-hidden="true" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          </div>
+
+          {/* Sidebar */}
+          <aside className="space-y-6 lg:col-span-4">
+            <div className="card p-6">
+              <h2 className="section-title mb-4">Contato</h2>
+              <ul className="space-y-3 text-sm">
+                <li>
+                  <a href={`mailto:${profile.email}`} className="flex items-center gap-3 text-slate-700 hover:text-accent">
+                    <Mail size={16} className="text-slate-400" aria-hidden="true" /> {profile.email}
+                  </a>
+                </li>
+                <li>
+                  <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-slate-700 hover:text-accent">
+                    <Phone size={16} className="text-slate-400" aria-hidden="true" /> {profile.phoneDisplay}
+                  </a>
+                </li>
+                <li>
+                  <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-slate-700 hover:text-accent">
+                    <LinkedInIcon size={16} className="text-slate-400" /> LinkedIn
+                  </a>
+                </li>
+                <li>
+                  <a href={profile.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-slate-700 hover:text-accent">
+                    <GitHubIcon size={16} className="text-slate-400" /> {displayUrl(profile.github)}
+                  </a>
+                </li>
+              </ul>
+              <p className="mt-4 text-xs leading-relaxed text-slate-500">
+                Canal preferencial: WhatsApp. Ligações podem não ser atendidas devido ao volume de spam.
+              </p>
+            </div>
+
+            <div id="competencias" className="card scroll-mt-8 p-6">
+              <h2 className="section-title mb-5">Competências</h2>
+              <div className="space-y-5">
+                {skills.map((group) => (
+                  <div key={group.title}>
+                    <h3 className="mb-2 text-sm font-semibold text-ink">{group.title}</h3>
+                    <div className="flex flex-wrap gap-1.5">
+                      {group.items.map((item) => (
+                        <span key={item} className="chip">{item}</span>
+                      ))}
                     </div>
                   </div>
-                  <div className="flex flex-wrap gap-3">
-                    <Link href="/projetos/linkvitrini" className="inline-flex items-center gap-2 rounded-xl bg-blue-500 px-4 py-2 text-sm font-bold text-black transition-colors hover:bg-blue-400">
-                      Ver detalhes técnicos
-                    </Link>
-                    <a href={featuredProject.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-blue-500/30 bg-blue-500/10 px-4 py-2 text-sm font-bold text-blue-300 transition-colors hover:bg-blue-500/20">
-                      Acessar plataforma <ExternalLink size={16} />
-                    </a>
-                  </div>
-                </div>
-                <p className="mt-5 max-w-3xl text-lg leading-relaxed text-gray-300">{featuredProject.description}</p>
-                <ul className="mt-7 grid gap-4 md:grid-cols-2">
-                  {featuredProject.summaryHighlights.map((highlight) => (
-                    <li key={highlight} className="flex gap-3 text-sm leading-relaxed text-gray-400">
-                      <span className="font-bold text-blue-500">/</span>
-                      {highlight}
-                    </li>
-                  ))}
-                </ul>
+                ))}
               </div>
-            </article>
-          </section>
-
-          {/* Competências */}
-          <section className="animate-reveal stagger-3">
-            <h2 className="text-fluid-h2 font-bold text-white mb-8 flex items-center gap-3">
-              <span className="w-8 h-px bg-blue-500/50"></span>
-              Competências Técnicas
-            </h2>
-            <div className="grid md:grid-cols-2 gap-6">
-              <SkillCard icon={<Code size={22} />} title="Desenvolvimento Full Stack" items={["Next.js", "React", "TypeScript", "Python", "APIs"]} description="Aplicações web, interfaces responsivas, backends, integrações e automação de processos." />
-              <SkillCard icon={<ShoppingBag size={22} />} title="Produtos SaaS" items={["Multi-tenant", "Assinaturas", "Checkout", "Analytics"]} description="Autenticação, gestão de planos, jornadas de compra e painéis administrativos para plataformas SaaS." />
-              <SkillCard icon={<Server size={22} />} title="Infraestrutura e Redes" items={["Linux", "Windows", "Proxmox", "pfSense", "VPNs"]} description="Administração de servidores, virtualização, segurança, backups e continuidade de ambientes críticos." />
-              <SkillCard icon={<Cloud size={22} />} title="Integrações e Dados" items={["Supabase", "PostgreSQL", "Prisma", "Redis", "Cloudflare"]} description="Modelagem de dados e integrações com pagamentos, frete, APIs externas e serviços de infraestrutura." />
             </div>
-          </section>
 
-          {/* Experiência */}
-          <section className="animate-reveal stagger-4">
-            <h2 className="text-fluid-h2 font-bold text-white mb-8 flex items-center gap-3">
-              <span className="w-8 h-px bg-blue-500/50"></span>
-              Experiência Profissional
-            </h2>
-            <div className="space-y-10">
-              {experiences.map((experience) => (
-                <ExperienceCard key={experience.company} {...experience} items={[...experience.items]} />
-              ))}
+            <div className="card p-6">
+              <h2 className="section-title mb-4">Idiomas</h2>
+              <ul className="space-y-2 text-sm">
+                {languages.map((language) => (
+                  <li key={language.name} className="flex justify-between">
+                    <span className="text-slate-700">{language.name}</span>
+                    <span className="font-medium text-slate-500">{language.level}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </section>
-
-          {/* Idiomas */}
-          <section className="animate-reveal stagger-5 text-white">
-            <div className="glass rounded-2xl p-8 max-w-xl">
-              <h3 className="font-bold text-2xl mb-4">Idiomas</h3>
-              <div className="flex justify-between items-center mb-2"><span>Português</span><span className="text-blue-400 font-bold text-sm">Nativo</span></div>
-              <div className="flex justify-between items-center"><span>Inglês</span><span className="text-blue-400 font-bold text-sm">Técnico (leitura)</span></div>
-            </div>
-          </section>
-
-          {/* Diferenciais */}
-          <section className="animate-reveal stagger-5">
-            <h2 className="text-fluid-h2 font-bold text-white mb-8 flex items-center gap-3">
-              <span className="w-8 h-px bg-blue-500/50"></span>
-              Diferenciais
-            </h2>
-            <div className="grid md:grid-cols-5 gap-4">
-              <DifferentialCard title="10+ anos" description="Experiência sólida" />
-              <DifferentialCard title="24/7" description="Alta disponibilidade" />
-              <DifferentialCard title="Open Source" description="Foco Estratégico" />
-              <DifferentialCard title="Full Stack" description="Soluções sob medida" />
-              <DifferentialCard title="Críticos" description="Ambientes" />
-            </div>
-          </section>
+          </aside>
         </div>
 
-        <footer className="text-center py-16 text-gray-600 text-sm border-t border-white/5 relative z-10">
-          <div className="flex flex-col items-center gap-6">
-            <div className="flex flex-col items-center group cursor-pointer">
-              <div className="p-3 bg-white/5 rounded-2xl border border-white/10 group-hover:border-blue-500/30 transition-all mb-3 relative overflow-hidden">
-                <div className="absolute inset-0 bg-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                <Image
-                  src="/qr-website-blue.png"
-                  width={150}
-                  height={150}
-                  alt="QR Code Nereu Jr" 
-                  className="w-20 h-20 opacity-80 group-hover:opacity-100 transition-opacity relative z-10"
-                />
-              </div>
-              <p className="text-[10px] uppercase tracking-[0.2em] font-black text-blue-500/50 group-hover:text-blue-400 transition-colors">Acesse o portfólio</p>
+        <footer className="border-t border-slate-200 bg-white">
+          <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-6 py-8 text-sm text-slate-500 sm:flex-row sm:justify-between">
+            <p>© {new Date().getFullYear()} {profile.name}</p>
+            <div className="flex items-center gap-4">
+              <Link href="/links" className="hover:text-ink">Contato e redes</Link>
+              <a href="/nereu-vieira-jr.vcf" download className="hover:text-ink">Salvar contato (vCard)</a>
             </div>
-            <p>© {new Date().getFullYear()} Nereu Vieira Jr</p>
           </div>
         </footer>
       </div>
@@ -363,81 +263,106 @@ export default function Home() {
   );
 }
 
-function SkillCard({
-  icon,
-  title,
-  items,
-  description,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  items: string[];
-  description: string;
-}) {
+/* ================================================================
+   Dedicated A4 layout — rendered only when printing / saving PDF
+   ================================================================ */
+function PrintResume() {
   return (
-    <div className="glass glass-hover rounded-2xl p-6 group">
-      <div className="flex items-center gap-4 mb-4">
-        <div className="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 group-hover:bg-blue-500 group-hover:text-black transition-all">
-          {icon}
-        </div>
-        <h3 className="font-bold text-white text-lg">{title}</h3>
-      </div>
-      <p className="text-gray-400 text-sm mb-6 leading-relaxed">{description}</p>
-      <div className="flex flex-wrap gap-2">
-        {items.map((item) => (
-          <span
-            key={item}
-            className="bg-white/5 text-gray-300 text-xs px-3 py-1 rounded-lg border border-white/10 font-medium"
-          >
-            {item}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function ExperienceCard({
-  company,
-  role,
-  period,
-  items,
-}: {
-  company: string;
-  role: string;
-  period: string;
-  items: string[];
-}) {
-  return (
-    <div className="glass glass-hover rounded-2xl p-8 relative overflow-hidden group">
-      <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-6 relative z-10">
+    <div id="print-resume" className="hidden text-black">
+      <header className="flex items-start justify-between gap-6 border-b-2 border-black pb-3">
         <div>
-          <h3 className="text-white font-bold text-2xl mb-1">{company}</h3>
-          <p className="text-blue-400 font-semibold">{role}</p>
+          <h1 className="text-[22pt] font-bold leading-none tracking-tight">{profile.name}</h1>
+          <p className="mt-1.5 text-[11pt] font-semibold text-[#1d4ed8]">{profile.role}</p>
         </div>
-        <span className="text-gray-500 font-mono text-sm mt-2 md:mt-0 px-3 py-1 rounded-lg bg-white/5 border border-white/10">
-          {period}
-        </span>
-      </div>
-      <ul className="space-y-3 relative z-10">
-        {items.map((item, i) => (
-          <li key={i} className="text-gray-400 text-sm md:text-base flex gap-3 leading-relaxed">
-            <span className="text-blue-500 font-bold">/</span>
-            {item}
-          </li>
-        ))}
-      </ul>
+        <div className="flex items-start gap-3">
+          <div className="whitespace-nowrap text-right text-[8.5pt] leading-snug">
+            <p>{profile.location}</p>
+            <p>{profile.phoneDisplay} (WhatsApp)</p>
+            <p>{profile.email}</p>
+            <p>{displayUrl(profile.linkedin)}</p>
+            <p>{displayUrl(profile.github)}</p>
+            <p className="font-semibold">{displayUrl(profile.website)}</p>
+          </div>
+          <Image src="/qr-website.png" width={150} height={150} alt="QR Code do currículo online" className="h-[17mm] w-[17mm]" />
+        </div>
+      </header>
+
+      <PrintSection title="Resumo profissional">
+        <p className="text-justify">{professionalSummary}</p>
+      </PrintSection>
+
+      <PrintSection title="Competências">
+        <div className="space-y-0.5">
+          {skills.map((group) => (
+            <p key={group.title}>
+              <strong>{group.title}:</strong> {group.items.join(", ")}.
+            </p>
+          ))}
+        </div>
+      </PrintSection>
+
+      <PrintSection title="Projetos">
+        <div className="space-y-2.5">
+          {projects.map((project) => (
+            <div key={project.slug} className="print-avoid-break">
+              <div className="flex items-baseline justify-between gap-4">
+                <h3 className="text-[10.5pt] font-bold">
+                  {project.name} <span className="font-normal text-[#334155]">— {project.role}</span>
+                </h3>
+                {project.status && <span className="shrink-0 text-[8.5pt] font-semibold">{project.status}</span>}
+              </div>
+              <p className="italic text-[#334155]">{project.tagline}</p>
+              <ul className="mt-0.5 list-disc pl-4">
+                {project.printHighlights.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+              <p className="mt-0.5 text-[8.5pt] text-[#334155]"><strong>Stack:</strong> {project.stack.join(" · ")}</p>
+            </div>
+          ))}
+        </div>
+      </PrintSection>
+
+      <PrintSection title="Experiência profissional" keepTogether>
+        <div className="space-y-2.5">
+          {experiences.map((experience) => (
+            <div key={experience.company} className="print-avoid-break">
+              <div className="flex items-baseline justify-between gap-4">
+                <h3 className="text-[10.5pt] font-bold">
+                  {experience.role} <span className="font-normal text-[#334155]">— {experience.company}</span>
+                </h3>
+                <span className="shrink-0 text-[8.5pt] font-semibold">{experience.period}</span>
+              </div>
+              <ul className="mt-0.5 list-disc pl-4">
+                {experience.printItems.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </PrintSection>
+
+      <PrintSection title="Idiomas">
+        <p>
+          {languages.map((language) => `${language.name}: ${language.level}`).join("  ·  ")}
+        </p>
+      </PrintSection>
     </div>
   );
 }
 
-function DifferentialCard({ title, description }: { title: string; description: string }) {
+function PrintSection({
+  title,
+  keepTogether = false,
+  children,
+}: {
+  title: string;
+  keepTogether?: boolean;
+  children: React.ReactNode;
+}) {
   return (
-    <div className="glass glass-hover rounded-2xl p-6 text-center border border-white/5 hover:border-blue-500/30 transition-all flex flex-col items-center group relative overflow-hidden">
-      <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-blue-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-      <h3 className="max-w-full break-words text-white font-bold text-base leading-tight mb-2 group-hover:text-blue-400 transition-colors uppercase tracking-tight">{title}</h3>
-      <p className="text-gray-500 text-xs font-medium uppercase tracking-widest">{description}</p>
-    </div>
+    <section className={`mt-3.5 ${keepTogether ? "print-avoid-break" : ""}`}>
+      <h2 className="mb-1.5 border-b border-[#94a3b8] pb-0.5 text-[9pt] font-bold uppercase tracking-[0.14em] text-[#1d4ed8]">
+        {title}
+      </h2>
+      {children}
+    </section>
   );
 }
-

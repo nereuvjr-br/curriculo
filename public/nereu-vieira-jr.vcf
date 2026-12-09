@@ -2,12 +2,12 @@ BEGIN:VCARD
 VERSION:3.0
 N:Vieira Jr.;Nereu;;;
 FN:Nereu Vieira Jr.
-TITLE:Especialista em TI, Suporte N3 e Desenvolvedor
+TITLE:Especialista em TI, Suporte N3 e Desenvolvedor Full Stack
 TEL;TYPE=CELL,VOICE:+5583986583508
 EMAIL;TYPE=WORK,INTERNET:contato@nereujr.com.br
 URL:https://www.nereujr.com.br
 ADR;TYPE=WORK:;;;Campina Grande;PB;;Brasil
-NOTE:Especialista em Infraestrutura, Redes, Alta Disponibilidade, Automação e Desenvolvimento de Soluções
+NOTE:Especialista em TI, Suporte N3, Infraestrutura e Redes. Desenvolvedor Full Stack (Python, FastAPI, Next.js) de sistemas para cartórios.
 URL;TYPE=LinkedIn:https://www.linkedin.com/in/nereu-vieira-jr-b8680538a/
 URL;TYPE=GitHub:https://github.com/nereuvjr-br
 END:VCARD

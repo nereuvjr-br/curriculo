@@ -38,13 +38,13 @@ export function AnalyticsConsent() {
         </>
       )}
       {consent === null && (
-        <aside className="no-print fixed inset-x-4 bottom-4 z-50 mx-auto max-w-2xl rounded-2xl border border-white/10 bg-slate-950/95 p-4 shadow-2xl backdrop-blur" aria-label="Preferências de privacidade">
-          <p className="text-sm text-gray-300">
+        <aside className="no-print fixed inset-x-4 bottom-4 z-50 mx-auto max-w-2xl rounded-xl border border-slate-200 bg-white p-4 shadow-lg" aria-label="Preferências de privacidade">
+          <p className="text-sm text-slate-600">
             Este site usa Google Analytics para entender visitas e melhorar a experiência. Você pode aceitar ou continuar sem métricas.
           </p>
           <div className="mt-3 flex gap-3">
-            <button type="button" onClick={() => choose("accepted")} className="rounded-lg bg-blue-500 px-4 py-2 text-sm font-bold text-black">Aceitar</button>
-            <button type="button" onClick={() => choose("declined")} className="rounded-lg border border-white/15 px-4 py-2 text-sm font-bold text-gray-200">Recusar</button>
+            <button type="button" onClick={() => choose("accepted")} className="rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">Aceitar</button>
+            <button type="button" onClick={() => choose("declined")} className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:border-slate-300">Recusar</button>
           </div>
         </aside>
       )}

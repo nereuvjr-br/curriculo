@@ -9,34 +9,28 @@ Currículo digital e portfólio técnico de **Nereu Vieira Jr.**, Especialista e
 
 ## Sobre
 
-O projeto apresenta experiência profissional em infraestrutura, redes, suporte N3 e desenvolvimento de produtos SaaS. Além da versão web responsiva, inclui currículo otimizado para impressão, página de contatos e um estudo técnico detalhado da **LinkVitrini**.
+O projeto apresenta experiência profissional em infraestrutura, redes, suporte N3 e desenvolvimento de sistemas. Além da versão web responsiva, inclui currículo otimizado para impressão em A4, página de contatos e páginas técnicas dos projetos.
 
 ### Destaques profissionais
 
 - Mais de 10 anos de atuação em suporte N3, servidores Linux/Windows, redes e ambientes críticos.
-- Desenvolvimento Full Stack com Next.js, React, TypeScript, Python, APIs e PostgreSQL.
-- Experiência com produtos SaaS multi-tenant, checkout, assinaturas, analytics e painéis administrativos.
-- Infraestrutura com Proxmox, pfSense, VPNs, backups, alta disponibilidade e Cloudflare.
-- Integrações com Supabase, Prisma, Redis, Efí Bank e Melhor Envio.
+- Desenvolvimento Full Stack com Python, FastAPI, Next.js, React, TypeScript e PostgreSQL.
+- Sistemas para cartório com trilha de auditoria, login único (OIDC), criptografia em repouso e conformidade com os Provimentos do CNJ.
+- Infraestrutura com Proxmox, pfSense, VPNs, Docker, backups, alta disponibilidade e Cloudflare.
 
-## LinkVitrini
+## Projetos
 
-A [LinkVitrini](https://linkvitrini.com.br) é o projeto em destaque do portfólio: uma plataforma SaaS para criação de vitrines digitais e vendas por páginas mobile-first.
+Projetos internos, sem acesso público — o site descreve escopo, arquitetura e entregas técnicas de cada um:
 
-O estudo técnico disponível em [`/projetos/linkvitrini`](https://www.nereujr.com.br/projetos/linkvitrini) detalha:
-
-- Arquitetura com App Router, Server Components e ISR.
-- Modelagem multi-tenant com Supabase, PostgreSQL e Prisma.
-- Pagamentos Pix/cartão e processamento de webhooks com a Efí Bank.
-- Cotação de frete, etiquetas e rastreamento com o Melhor Envio.
-- Domínios personalizados com Cloudflare for SaaS.
-- Analytics com Redis, internacionalização e administração do SaaS.
+- **IntraCart** — intranet corporativa de cartório (em produção): assinatura eletrônica, auditoria imutável, treinamentos, tarefas, monitor do DJE e login único.
+- **Intimação Digital de Protesto** — aviso por WhatsApp, portal do devedor com validação e registro de ciência rastreável.
+- **DocNexus** — gestão modular de atos cartorários, com fluxos configuráveis, dossiê documental e trilha auditável.
 
 ## Funcionalidades do portfólio
 
 - Currículo web responsivo e acessível.
 - Versão A4 dedicada à impressão ou exportação em PDF.
-- Estudo técnico da LinkVitrini.
+- Páginas técnicas de cada projeto em `/projetos/<slug>`.
 - Página agregadora de contatos em `/links`.
 - Download de contato em formato vCard.
 - Metadados Open Graph, JSON-LD, sitemap e robots.txt.
@@ -81,7 +75,9 @@ npm run start  # servidor de produção
 |---|---|
 | `/` | Currículo e experiência profissional |
 | `/links` | Contatos e links profissionais |
-| `/projetos/linkvitrini` | Estudo técnico da LinkVitrini |
+| `/projetos/intracart` | Detalhes técnicos do IntraCart |
+| `/projetos/intimacao-digital` | Detalhes técnicos da Intimação Digital |
+| `/projetos/docnexus` | Detalhes técnicos do DocNexus |
 | `/sitemap.xml` | Sitemap gerado pelo Next.js |
 | `/robots.txt` | Regras para mecanismos de busca |
 

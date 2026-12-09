@@ -3,162 +3,136 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 :root {
-  /* HSL Palette */
-  --background: 220 33% 2%;
-  --foreground: 210 20% 98%;
-  
-  --primary: 217 91% 60%;
-  --primary-foreground: 210 20% 98%;
-  
-  --muted: 215 25% 15%;
-  --muted-foreground: 215 20% 65%;
-  
-  --border: 215 25% 15%;
-  --input: 215 25% 15%;
-  
-  --radius: 0.75rem;
+  --background: #f4f5f7;
+  --foreground: #0f172a;
+  --ink: #0b1324;
+  --accent: #1d4ed8;
+  --accent-soft: #eff4ff;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background-color: hsl(var(--background));
-  color: hsl(var(--foreground));
+  background-color: var(--background);
+  color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
-  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Base Mesh Gradient */
-.mesh-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background-color: hsl(var(--background));
-  background-image: 
-    radial-gradient(at 0% 0%, hsla(217, 91%, 60%, 0.15) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, hsla(199, 89%, 48%, 0.15) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, hsla(217, 91%, 60%, 0.1) 0px, transparent 50%),
-    radial-gradient(at 0% 100%, hsla(199, 89%, 48%, 0.1) 0px, transparent 50%);
-  filter: blur(80px);
+::selection {
+  background: #dbe5ff;
 }
 
-/* Glassmorphism */
-.glass {
-  background: hsla(215, 25%, 10%, 0.4);
-  backdrop-filter: blur(12px);
-  border: 1px solid hsla(210, 20%, 98%, 0.05);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
 }
 
-.glass-hover:hover {
-  background: hsla(215, 25%, 15%, 0.5);
-  border-color: hsla(217, 91%, 60%, 0.3);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
-  transform: translateY(-2px);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+/* Section heading with small rule, used across the web layout */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #475569;
 }
 
-/* Animations */
-@keyframes fade-in-up {
+.section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.5rem;
+}
+
+@keyframes fade-in {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(6px);
   }
   to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-reveal {
-  animation: fade-in-up 0.8s cubic-bezier(0.21, 1.02, 0.73, 1) forwards;
-}
-
-.stagger-1 { animation-delay: 0.1s; }
-.stagger-2 { animation-delay: 0.2s; }
-.stagger-3 { animation-delay: 0.3s; }
-.stagger-4 { animation-delay: 0.4s; }
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-reveal {
-    animation: none;
     opacity: 1;
     transform: none;
   }
 }
 
-/* Typography */
-h1, h2, h3 {
-  letter-spacing: -0.025em;
+.animate-reveal {
+  animation: fade-in 0.5s ease-out both;
 }
 
-.text-fluid-h1 {
-  font-size: clamp(2.5rem, 8vw, 4.5rem);
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-.text-fluid-h2 {
-  font-size: clamp(1.5rem, 5vw, 2.25rem);
+  .animate-reveal {
+    animation: none;
+  }
 }
 
 @media print {
   @page {
-    margin: 1.2cm 1.5cm;
     size: A4;
+    margin: 1.1cm 1.3cm;
   }
 
+  html,
   body {
-    background: white !important;
-    color: black !important;
-    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
-    font-size: 10pt;
-    line-height: 1.4;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 9.5pt;
+    line-height: 1.38;
     -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
-  /* Hide everything except the dedicated resume section */
-  .no-print, .mesh-bg, footer, button, .animate-reveal {
+  .no-print {
     display: none !important;
   }
 
-  #dedicated-print-resume {
+  #print-resume {
     display: block !important;
-    width: 100% !important;
   }
 
-  /* Structural Columns */
-  #dedicated-print-resume .flex {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-  }
-
-  /* Reset all Tailwind web styles for print components */
-  section {
-    page-break-inside: avoid;
-    margin-bottom: 0.8cm !important;
-  }
-
-  h1, h2, h3, p, li, span {
-    color: black !important;
-    -webkit-text-fill-color: black !important;
-  }
-
-  /* Link handling */
-  a {
+  #print-resume a {
+    color: inherit !important;
     text-decoration: none !important;
-    color: black !important;
   }
 
-  /* Bullet points for print */
-  ul {
-    padding-left: 0.4cm !important;
-    margin-top: 2pt !important;
-  }
-
-  li {
-    list-style-type: square !important;
-    margin-bottom: 2pt !important;
+  .print-avoid-break {
+    break-inside: avoid;
   }
 }

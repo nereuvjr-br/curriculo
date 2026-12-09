@@ -1,7 +1,7 @@
 export const profile = {
   name: "Nereu Vieira Jr.",
   shortName: "Nereu Vieira Jr",
-  role: "Especialista em TI | Suporte N3 e Desenvolvedor",
+  role: "Especialista em TI · Suporte N3 e Desenvolvedor Full Stack",
   location: "Campina Grande, PB",
   phoneDisplay: "(83) 98658-3508",
   phone: "+5583986583508",
@@ -13,82 +13,280 @@ export const profile = {
 } as const;
 
 export const professionalSummary =
-  "Especialista em TI e Desenvolvedor Full Stack com mais de 10 anos de experiência em suporte N3, infraestrutura e redes. Atuação atual no desenvolvimento da LinkVitrini, plataforma SaaS com páginas públicas, dashboard, checkout, pagamentos, frete e analytics. Experiência que combina operação de ambientes críticos, desenvolvimento de soluções web, integrações via API e automação de processos.";
+  "Especialista em TI e Desenvolvedor Full Stack com mais de 10 anos de experiência em suporte N3, infraestrutura e redes de ambientes críticos. Atualmente projeta e desenvolve sistemas para cartório — a intranet IntraCart, a plataforma de Intimação Digital de protesto e o DocNexus, de gestão de atos — com foco em segurança, trilha de auditoria, conformidade com os Provimentos do CNJ e continuidade operacional. Combina a vivência em operação de infraestrutura com arquitetura de software, APIs, automação e integrações.";
 
-export const featuredProject = {
-  name: "LinkVitrini",
-  url: "https://linkvitrini.com.br",
-  role: "Desenvolvedor Full Stack",
-  description:
-    "Plataforma SaaS para lojistas criarem vitrines digitais, divulgarem produtos e realizarem vendas por páginas otimizadas para dispositivos móveis.",
-  summaryHighlights: [
-    "Desenvolvimento da aplicação completa: páginas públicas, dashboard do lojista, checkout e painel administrativo.",
-    "Estruturação de páginas públicas com ISR e interfaces mobile-first para criação de ofertas e finalização de compras.",
-    "Modelagem da operação multi-tenant com usuários, workspaces, ofertas, pedidos, pagamentos e assinaturas.",
-    "Integração de Pix e cartão pela Efí Bank, com webhooks, atualização de status e conciliação de cobranças.",
-    "Integração com o Melhor Envio para cotação de frete, compra de etiquetas e rastreamento.",
-    "Implementação de domínios personalizados com Cloudflare for SaaS e buffer de analytics em Redis.",
-    "Desenvolvimento de métricas de visualizações, cliques, compartilhamentos e CTR para o dashboard.",
-    "Implementação de internacionalização independente para vitrines públicas e painel administrativo.",
-  ],
-  printHighlights: [
-    "Aplicação full stack com páginas públicas, dashboard, checkout e painel administrativo.",
-    "Arquitetura multi-tenant com Next.js, Supabase, Prisma e PostgreSQL.",
-    "Pagamentos Pix/cartão pela Efí Bank e frete integrado ao Melhor Envio.",
-    "Domínios personalizados com Cloudflare for SaaS e analytics com Redis.",
-    "Interfaces mobile-first, internacionalização e métricas de conversão.",
-  ],
-  technicalSections: [
-    {
-      title: "Arquitetura e frontend",
-      items: [
-        "Desenvolvimento da aplicação com Next.js 16, React 19 e TypeScript, utilizando App Router e Server Components.",
-        "Estruturação de páginas públicas com ISR para carregamento rápido e redução de consultas repetidas à aplicação.",
-        "Criação de interfaces responsivas para dashboard, cadastro de ofertas, checkout e painel administrativo.",
-        "Implementação de internacionalização própria, com separação entre o idioma da vitrine e o idioma do painel administrativo.",
-      ],
-    },
-    {
-      title: "Backend e dados",
-      items: [
-        "Modelagem da estrutura multi-tenant com workspaces, usuários, ofertas, assinaturas, pedidos, pagamentos e configurações.",
-        "Uso de Supabase para PostgreSQL, autenticação e armazenamento, com Prisma na camada de acesso aos dados.",
-        "Validação de entradas com Zod para proteção das operações do dashboard e das APIs.",
-      ],
-    },
-    {
-      title: "Pagamentos e checkout",
-      items: [
-        "Integração de Pix e cartão com a Efí Bank para vendas dos lojistas e cobrança dos planos da plataforma.",
-        "Processamento de webhooks, atualização do status dos pagamentos e conciliação das cobranças.",
-        "Estruturação do checkout para cálculo do frete antes do pagamento e apresentação do valor total da compra.",
-      ],
-    },
-    {
-      title: "Frete e integrações",
-      items: [
-        "Integração com o Melhor Envio via OAuth2 para cotação, compra de etiquetas e rastreamento.",
-        "Ativação do frete por workspace, permitindo configuração independente para cada lojista.",
-        "Integração de pixels Meta, TikTok e Google Tag Manager às vitrines públicas.",
-      ],
-    },
-    {
-      title: "Infraestrutura e performance",
-      items: [
-        "Implementação de domínios personalizados com Cloudflare for SaaS.",
-        "Uso de Redis como buffer de eventos de analytics para reduzir gravações diretas no banco.",
-        "Desenvolvimento de métricas de visualizações, cliques, compartilhamentos e CTR para o dashboard.",
-      ],
-    },
-    {
-      title: "Administração do SaaS",
-      items: [
-        "Desenvolvimento de painel interno para gestão de usuários, planos, assinaturas, cobranças e registros da Efí Bank.",
-        "Implementação de recursos administrativos para acompanhamento da operação e suporte aos lojistas.",
-      ],
-    },
-  ],
-} as const;
+export const differentials = [
+  { label: "Experiência", value: "10+ anos" },
+  { label: "Suporte", value: "N3 · 24/7" },
+  { label: "Sistemas para cartório", value: "3 projetos" },
+  { label: "Stack principal", value: "Python · Next.js" },
+] as const;
+
+export const skills = [
+  {
+    title: "Desenvolvimento Full Stack",
+    items: ["Python", "FastAPI", "SQLAlchemy", "TypeScript", "Next.js", "React", "Tailwind CSS", "APIs REST / OpenAPI"],
+  },
+  {
+    title: "Dados e armazenamento",
+    items: ["PostgreSQL", "Alembic", "Prisma", "Redis", "MinIO (S3)", "Supabase"],
+  },
+  {
+    title: "Segurança e identidade",
+    items: ["OpenID Connect", "2FA / TOTP", "Trilha de auditoria", "Criptografia em repouso", "LGPD"],
+  },
+  {
+    title: "Infraestrutura e redes",
+    items: ["Linux", "Windows Server", "Docker", "Proxmox", "pfSense", "WireGuard", "Tailscale", "Cloudflare", "Backup e recuperação"],
+  },
+  {
+    title: "Integrações e automação",
+    items: ["WhatsApp (WAHA / Cloud API)", "OpenAI API", "PWA e Web Push", "Processamento de PDF"],
+  },
+] as const;
+
+export const languages = [
+  { name: "Português", level: "Nativo" },
+  { name: "Inglês", level: "Técnico (leitura)" },
+] as const;
+
+export type Project = {
+  slug: string;
+  name: string;
+  tagline: string;
+  context: string;
+  role: string;
+  status?: string;
+  stack: readonly string[];
+  highlights: readonly string[];
+  printHighlights: readonly string[];
+  sections: readonly { title: string; items: readonly string[] }[];
+};
+
+export const projects: readonly Project[] = [
+  {
+    slug: "intracart",
+    name: "IntraCart",
+    tagline:
+      "Intranet corporativa de cartório com assinatura eletrônica, auditoria imutável, treinamentos, tarefas, monitor do DJE e login único.",
+    context:
+      "Plataforma interna que reúne comunicação, documentos, governança e rotina da equipe de um cartório. Substituiu a antiga intranet em WordPress e atende às exigências de rastreabilidade, guarda de registros e segurança da informação dos Provimentos do CNJ.",
+    role: "Arquiteto e Desenvolvedor Full Stack",
+    status: "Em produção",
+    stack: ["Python", "FastAPI", "PostgreSQL", "Alembic", "Next.js 16", "React 19", "TypeScript", "MinIO", "Ory Hydra (OIDC)", "Docker Compose", "FFmpeg", "OpenAI API"],
+    highlights: [
+      "Monorepo com API FastAPI, frontend Next.js 16, worker de vídeo isolado e pacotes compartilhados.",
+      "Assinatura eletrônica de ciência com hash SHA-256 do conteúdo e código de verificação.",
+      "Trilha de auditoria somente de inclusão, com registro do antes e depois e selos encadeados em SHA-256.",
+      "Login único OpenID Connect (Ory Hydra) para os demais sistemas do cartório, com 2FA TOTP.",
+      "Treinamentos com vídeo próprio convertido via FFmpeg, perguntas durante o vídeo e reciclagem periódica.",
+      "Monitor do Diário de Justiça Eletrônico com extração de PDF, filtro por termos e rascunhos por IA.",
+      "Tarefas com kanban, rotinas, projetos, pedidos entre setores e indicadores.",
+      "Backup automático com rodízio de até 5 anos, restauração de conferência diária e cópia cifrada em nuvem.",
+      "PWA instalável no Windows, Web Push próprio (RFC 8291/8292) e avisos em tempo real via SSE.",
+    ],
+    printHighlights: [
+      "Intranet em FastAPI + Next.js + PostgreSQL + MinIO, publicada com Docker Compose e em produção.",
+      "Assinatura eletrônica SHA-256 e trilha de auditoria imutável com selos encadeados.",
+      "Login único OpenID Connect (Ory Hydra), 2FA TOTP, PWA e Web Push.",
+      "Treinamentos com vídeo próprio, monitor do DJE com IA, tarefas e backups automatizados.",
+    ],
+    sections: [
+      {
+        title: "Arquitetura",
+        items: [
+          "Monorepo com API em FastAPI/SQLAlchemy, frontend em Next.js 16 com React 19 e Tailwind, worker de vídeo separado e pacotes compartilhados (base do cartório, cliente de SSO e componentes de interface).",
+          "PostgreSQL 17 com mais de 90 migrações Alembic e MinIO (S3) para documentos, anexos e vídeos.",
+          "Docker Compose com redes internas segregadas, perfis de desenvolvimento e produção, e publicação por túnel Cloudflare.",
+          "Tempo real com LISTEN/NOTIFY do PostgreSQL repassado ao navegador via Server-Sent Events; a plataforma também hospeda o módulo de Intimação Digital.",
+        ],
+      },
+      {
+        title: "Segurança e conformidade",
+        items: [
+          "Trilha de auditoria somente de inclusão, com antes e depois por campo e selos SHA-256 encadeados com verificação periódica de integridade.",
+          "Teste automatizado que percorre todas as rotas da API e falha se uma rota que altera dados não gravar na trilha.",
+          "Segundo fator TOTP, bloqueio por tentativas, papéis de banco separados sem superusuário e dados sensíveis cifrados em repouso.",
+          "Política de guarda de registros, revisão de acessos e registro das versões implantadas.",
+        ],
+      },
+      {
+        title: "Módulos da intranet",
+        items: [
+          "Comunicados, políticas, POPs e documentos com público-alvo, agendamento e assinatura de ciência.",
+          "Equipe: setores, atribuições, ausências e coberturas, férias, horário de almoço, exames ocupacionais e certificados digitais.",
+          "Treinamentos, formulários, enquetes e pesquisas com fluxos de aprovação e indicadores CSAT/NPS.",
+          "Tarefas com kanban, rotinas e projetos; monitor do DJE; integração com o atendimento via WhatsApp; importação do legado WordPress.",
+        ],
+      },
+      {
+        title: "Integrações e IA",
+        items: [
+          "Provedor de identidade OpenID Connect para os demais sistemas do cartório, com API de pessoas por client credentials e rotação de chaves.",
+          "Monitor do DJE com extração de PDF, termos configuráveis e rascunhos por IA que aprendem com os descartes manuais.",
+          "IA nas tarefas com teto de uso mensal configurável.",
+          "Web Push implementado sem bibliotecas prontas (RFC 8291/8292, VAPID) e PWA distribuído nas estações por política do Edge.",
+        ],
+      },
+      {
+        title: "Operação e continuidade",
+        items: [
+          "Backup automático do banco e espelho dos arquivos, com rodízio diário, semanal e mensal por até 5 anos.",
+          "Restauração de conferência diária em banco de rascunho e envio cifrado das cópias para armazenamento de objetos em nuvem.",
+          "Ambientes de desenvolvimento e produção separados e changelog interno de novidades.",
+          "Suíte pytest com mais de 100 arquivos de teste, incluindo execução com os papéis de banco da produção.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "intimacao-digital",
+    name: "Intimação Digital de Protesto",
+    tagline:
+      "Plataforma de intimação digital de protesto: aviso por WhatsApp, portal do devedor com validação e registro de ciência rastreável.",
+    context:
+      "Sistema para o tabelionato de protesto que substitui a entrega física da intimação por um aviso digital com link, validação do devedor e registro de ciência, mantendo a via física como alternativa. Desenvolvido com base na Lei 9.492/1997 e nos Provimentos 149/2023 e 186/2024 do CNJ.",
+    role: "Arquiteto e Desenvolvedor Full Stack",
+    status: "Em desenvolvimento",
+    stack: ["Python", "FastAPI", "PostgreSQL", "Alembic", "MinIO", "Next.js", "React", "TypeScript", "Docker Compose", "WhatsApp Cloud API", "WAHA", "Cloudflare Turnstile"],
+    highlights: [
+      "Arquitetura em serviços: API da equipe, porta do portal, worker com fila no PostgreSQL e pontes isoladas para integrações externas.",
+      "Leitura automática do lote de intimações em PDF, com conferência de custas, linha digitável do boleto, protocolo e AR.",
+      "Recorte por protocolo da intimação, do boleto e do AR, armazenados cifrados (MultiFernet).",
+      "Portal do devedor independente em Next.js, com sessão em cookie HttpOnly e validação por CPF/CNPJ e data de nascimento.",
+      "Comunicação com o portal assinada por HMAC-SHA256, com nonce, limites por IP e bloqueio após tentativas.",
+      "Ciência com regra de 24 horas, comprovante em PDF e trilha de auditoria encadeada por hash.",
+      "Envio por WhatsApp (WAHA e API oficial da Meta) com eventos de entrega e leitura.",
+      "Telas da equipe com login único da intranet (OIDC), papéis, painel, relatórios e PDF do portador para a via física.",
+    ],
+    printHighlights: [
+      "Intimação de protesto com aviso por WhatsApp e portal do devedor com validação e ciência.",
+      "Leitura de lotes em PDF com conferência de boleto, custas e AR; documentos cifrados em repouso.",
+      "Portal isolado por contrato OpenAPI com HMAC, limites por IP e trilha de auditoria encadeada.",
+      "Comprovante de ciência em PDF e via física integrada ao fluxo do cartório.",
+    ],
+    sections: [
+      {
+        title: "Fluxo do processo",
+        items: [
+          "Envio do lote de intimações (PDF) e do edital; o sistema extrai os dados e confere cada título.",
+          "Base de contatos própria liga o devedor aos números que ele informou; a equipe libera o envio por intimação ou por lote.",
+          "O WhatsApp apenas avisa que há um documento, com link e código; no portal o devedor se valida, declara ciência e baixa a intimação e o boleto.",
+          "Sem contato, com falha ou sem ciência no prazo, a intimação segue automaticamente para a via física com o portador.",
+        ],
+      },
+      {
+        title: "Arquitetura",
+        items: [
+          "Serviços em Python/FastAPI (API da equipe, porta do portal e worker) e telas em Next.js integradas ao visual da intranet.",
+          "PostgreSQL próprio com migrações Alembic, máquina de estados da intimação e fila de tarefas no banco (SKIP LOCKED).",
+          "Portal do devedor como sistema independente, que se comunica apenas com a porta do portal por contrato OpenAPI.",
+          "Pacotes reaproveitáveis: base (cifra, assinatura HMAC, dias úteis, trilha), protesto (boleto, lote, recorte, edital) e cliente de login único.",
+        ],
+      },
+      {
+        title: "Segurança e conformidade",
+        items: [
+          "Documentos cifrados em repouso, CPF/CNPJ mascarados e logs sem dados pessoais.",
+          "Pedidos ao portal assinados com HMAC-SHA256, Turnstile nas telas de validação e permissões por coluna no banco.",
+          "Trilha de auditoria encadeada por hash e comprovante de ciência, seguindo requisitos da NBR 15906.",
+          "Contêineres em redes internas isoladas; apenas as pontes de integração têm saída para a internet.",
+        ],
+      },
+      {
+        title: "Integrações",
+        items: [
+          "WhatsApp via WAHA (pareamento por QR nas telas) e via Cloud API oficial da Meta, com eventos de entrega e leitura.",
+          "Consulta de dados públicos de CNPJ por serviço-ponte isolado.",
+          "Login único da intranet por OIDC e classificação opcional das respostas por IA.",
+          "Importação de contatos por planilha (CSV/XLSX), relatório de retorno e PDF do portador para o sistema de protesto.",
+        ],
+      },
+      {
+        title: "Qualidade",
+        items: [
+          "Testes automatizados com pytest e node --test.",
+          "Testes de conformidade do contrato OpenAPI da porta do portal.",
+          "Roteiro de validação ponta a ponta do fluxo completo da intimação.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "docnexus",
+    name: "DocNexus",
+    tagline:
+      "Sistema modular de gestão de atos cartorários, da abertura do protocolo à entrega, com fluxos configuráveis e trilha auditável.",
+    context:
+      "Acompanha cada ato entre os setores do cartório — onde está, quem deve agir, o que impede o avanço e o histórico completo — com cadastro único de clientes e documentos reaproveitáveis. Projetado para funcionar de forma independente da intranet, com instalação própria em outros cartórios.",
+    role: "Arquiteto de Software e Desenvolvedor Full Stack",
+    status: "Em desenvolvimento",
+    stack: ["Python 3.13", "FastAPI", "SQLAlchemy 2.0", "Alembic", "PostgreSQL 17", "MinIO", "Authlib (OIDC)", "Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Docker Compose"],
+    highlights: [
+      "Arquitetura modular com núcleo e 19 módulos de domínio, cada um com modelos, regras, rotas, migrações e testes próprios.",
+      "Motor de fluxos configurável por tipo de ato, com etapas, transições, checklists e prazos versionados.",
+      "Cadastro único de clientes e dossiê documental versionado, reaproveitável entre atos.",
+      "Login próprio (Argon2 + TOTP) e login único OIDC opcional, com permissões granulares por perfil.",
+      "Trilha de auditoria somente de inclusão, com selos encadeados por hash e conferência de integridade.",
+      "Fila de tarefas e rotinas no próprio PostgreSQL (SKIP LOCKED, NOTIFY, backoff exponencial), sem Redis.",
+      "Alertas, painéis com indicadores, relatórios e mensagens ao cliente por WhatsApp com provedores plugáveis.",
+      "Cerca de 7.000 testes de backend com PostgreSQL real, mais de 1.000 testes de front e provas ponta a ponta.",
+    ],
+    printHighlights: [
+      "Gestão de atos cartorários com FastAPI modular (núcleo + 19 módulos) e Next.js 16.",
+      "Fluxos configuráveis por tipo de ato, dossiê documental versionado e cadastro único de clientes.",
+      "Auditoria somente de inclusão com selos encadeados; login Argon2 + TOTP e OIDC.",
+      "Fila no PostgreSQL, migrações por módulo e cerca de 8.000 testes automatizados.",
+    ],
+    sections: [
+      {
+        title: "Produto e módulos",
+        items: [
+          "Acompanha cada ato da abertura do protocolo até a finalização, disponibilização e entrega, com responsável, espera e indicador de atraso.",
+          "Módulos entregues em ondas: organização e acessos, identidade, cadastros, calendário e prazos, arquivos, clientes, auditoria, integrações, dossiê, fluxos, atos, conferência, pendências, encerramento, tarefas, alertas, painéis e mensagens.",
+          "Pendências com ciclo próprio, conferência com checklist documental e comprovante de entrega em PDF.",
+          "Regras transversais: nada se apaga (cancelamento e reabertura geram eventos) e conflitos de edição nunca sobrescrevem em silêncio.",
+        ],
+      },
+      {
+        title: "Arquitetura",
+        items: [
+          "Backend em um único pacote Python com entradas para API, worker, migração e setup, todos na mesma imagem.",
+          "Comunicação entre módulos apenas por serviço público e pontos de extensão do núcleo, com fronteiras verificadas por script.",
+          "Front Next.js 16 como BFF, com tipos TypeScript gerados a partir do contrato OpenAPI.",
+          "Pacotes compartilhados consumidos por versão fixa; integrações externas entram como adaptadores opcionais.",
+        ],
+      },
+      {
+        title: "Segurança e auditoria",
+        items: [
+          "Autorização sempre conferida no servidor, com permissão declarada por rota e reautenticação para ações sensíveis.",
+          "Login próprio com Argon2 e segundo fator TOTP, além de login único OIDC opcional.",
+          "Trilha de auditoria gravada na mesma transação da mudança, com selos encadeados e rotina que aponta quebras na cadeia.",
+          "Contêineres com sistema de arquivos somente leitura, sem capabilities, sem novos privilégios e com usuário não-root.",
+        ],
+      },
+      {
+        title: "Worker, migrações e implantação",
+        items: [
+          "Worker com fila e rotinas periódicas no PostgreSQL: deduplicação por chave, SKIP LOCKED, NOTIFY, backoff exponencial e advisory lock.",
+          "Alertas, exportações, selagem da trilha e demais rotinas executadas fora do ciclo HTTP.",
+          "Migrações Alembic por módulo, aplicadas por contêiner próprio.",
+          "Atualização com backup do banco antes de migrar e espera de saúde dos contêineres; script dedicado de restauração.",
+        ],
+      },
+      {
+        title: "Qualidade e processo",
+        items: [
+          "Testes de backend com PostgreSQL real; front com node --test, ESLint, verificação de tipos e build.",
+          "Provas ponta a ponta por onda de entrega, com API e worker reais.",
+          "Especificação versionada (produto, arquitetura, permissões, auditoria, LGPD e infraestrutura).",
+          "Regras documentadas para desenvolvimento assistido por agentes de IA.",
+        ],
+      },
+    ],
+  },
+];
 
 export const experiences = [
   {
@@ -124,8 +322,7 @@ export const experiences = [
       "Planejamento e controle de materiais técnicos de campo.",
     ],
     printItems: [
-      "Suporte avançado N2/N3 em ambientes críticos de rede.",
-      "Gestão de chamados com SLA e continuidade operacional.",
+      "Suporte avançado N2/N3 em ambientes críticos de rede, com gestão de chamados por SLA.",
       "Planejamento e controle de materiais técnicos de campo.",
     ],
   },
@@ -139,8 +336,7 @@ export const experiences = [
       "Garantia de disponibilidade contínua dos sistemas de produção.",
     ],
     printItems: [
-      "Gestão integral da infraestrutura industrial por quatro anos.",
-      "Suporte administrativo e produtivo, manutenção de rede local e disponibilidade dos sistemas.",
+      "Gestão integral da infraestrutura industrial, suporte administrativo e produtivo e manutenção da rede local.",
     ],
   },
 ] as const;
