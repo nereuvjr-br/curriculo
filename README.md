@@ -32,6 +32,7 @@ O site descreve escopo, arquitetura e entregas técnicas de cada projeto:
 - Currículo web responsivo e acessível.
 - Versão A4 dedicada à impressão ou exportação em PDF.
 - Páginas técnicas de cada projeto em `/projetos/<slug>`.
+- Três idiomas — português (padrão, na raiz), inglês em `/en` e espanhol em `/es` — com seletor por bandeiras e `hreflang`.
 - Página agregadora de contatos em `/links`.
 - Download de contato em formato vCard.
 - Metadados Open Graph, JSON-LD, sitemap e robots.txt.
@@ -72,16 +73,22 @@ npm run start  # servidor de produção
 
 ## Rotas
 
+O português (pt-BR) é servido na raiz; as mesmas páginas existem em `/en` e `/es`.
+
 | Rota | Conteúdo |
 |---|---|
-| `/` | Currículo e experiência profissional |
+| `/`, `/en`, `/es` | Currículo e experiência profissional |
 | `/links` | Contatos e links profissionais |
 | `/projetos/intracart` | Detalhes técnicos do IntraCart |
 | `/projetos/intimacao-digital` | Detalhes técnicos da Intimação Digital |
 | `/projetos/site-koerner` | Detalhes técnicos do site Koerner |
 | `/projetos/docnexus` | Detalhes técnicos do DocNexus |
-| `/sitemap.xml` | Sitemap gerado pelo Next.js |
+| `/sitemap.xml` | Sitemap com as versões de cada idioma |
 | `/robots.txt` | Regras para mecanismos de busca |
+
+## Traduções
+
+O conteúdo de cada idioma fica em `app/i18n/content/{pt,en,es}.ts`, todos com o mesmo tipo (`app/i18n/types.ts`) — o TypeScript acusa qualquer texto faltando. Para alterar o currículo, edite o `pt.ts` e replique a mudança nos outros dois arquivos.
 
 ## Privacidade e segurança
 

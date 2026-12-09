@@ -1,21 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Globe, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import {
-  differentials,
-  experiences,
-  languages,
-  professionalSummary,
-  profile,
-  projects,
-  skills,
-} from "./data";
-import { GitHubIcon, LinkedInIcon } from "./icons";
-import { PrintButton } from "./print-button";
+import { notFound } from "next/navigation";
+import { profile } from "../data";
+import { getContent, hasLocale, localePath, type Content } from "../i18n";
+import { GitHubIcon, LinkedInIcon } from "../icons";
+import { LanguageSwitcher } from "../language-switcher";
+import { PrintButton } from "../print-button";
 
 const displayUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
-export default function Home() {
+export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  const content = getContent(lang);
+  const { role, location, summary, differentials, skills, languages, projects, experiences, ui } = content;
+
   return (
     <main className="relative min-h-screen">
       <script
@@ -25,7 +25,7 @@ export default function Home() {
             "@context": "https://schema.org",
             "@type": "Person",
             name: profile.shortName,
-            jobTitle: profile.role,
+            jobTitle: role,
             url: profile.website,
             email: `mailto:${profile.email}`,
             sameAs: [profile.linkedin, profile.github],
@@ -36,12 +36,13 @@ export default function Home() {
               addressRegion: "PB",
               addressCountry: "BR",
             },
-            description: professionalSummary,
+            description: summary,
+            inLanguage: lang,
           }),
         }}
       />
 
-      <PrintResume />
+      <PrintResume content={content} />
 
       <div className="no-print">
         {/* Header */}
@@ -54,9 +55,9 @@ export default function Home() {
                 </div>
                 <div>
                   <h1 className="text-3xl font-semibold text-ink md:text-5xl">{profile.name}</h1>
-                  <p className="mt-2 text-base font-medium text-accent md:text-lg">{profile.role}</p>
+                  <p className="mt-2 text-base font-medium text-accent md:text-lg">{role}</p>
                   <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500">
-                    <MapPin size={15} aria-hidden="true" /> {profile.location}
+                    <MapPin size={15} aria-hidden="true" /> {location}
                   </p>
                 </div>
               </div>
@@ -88,17 +89,20 @@ export default function Home() {
                 >
                   <GitHubIcon />
                 </a>
-                <PrintButton />
+                <PrintButton label={ui.downloadPdf} />
               </div>
             </div>
 
-            <nav aria-label="Seções" className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-slate-100 pt-5 text-sm font-medium text-slate-500">
-              <a href="#resumo" className="hover:text-ink">Resumo</a>
-              <a href="#projetos" className="hover:text-ink">Projetos</a>
-              <a href="#experiencia" className="hover:text-ink">Experiência</a>
-              <a href="#competencias" className="hover:text-ink">Competências</a>
-              <Link href="/links" className="hover:text-ink">Contato</Link>
-            </nav>
+            <div className="mt-10 flex flex-col gap-4 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
+              <nav aria-label={ui.nav.sectionsLabel} className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-slate-500">
+                <a href="#resumo" className="hover:text-ink">{ui.nav.summary}</a>
+                <a href="#projetos" className="hover:text-ink">{ui.nav.projects}</a>
+                <a href="#experiencia" className="hover:text-ink">{ui.nav.experience}</a>
+                <a href="#competencias" className="hover:text-ink">{ui.nav.skills}</a>
+                <Link href={localePath(lang, "/links")} className="hover:text-ink">{ui.nav.contact}</Link>
+              </nav>
+              <LanguageSwitcher locale={lang} path="" label={ui.languageLabel} />
+            </div>
           </div>
         </header>
 
@@ -106,8 +110,8 @@ export default function Home() {
           {/* Main column */}
           <div className="space-y-14 lg:col-span-8">
             <section id="resumo" className="animate-reveal scroll-mt-8">
-              <h2 className="section-title mb-5">Resumo profissional</h2>
-              <p className="text-[17px] leading-relaxed text-slate-700">{professionalSummary}</p>
+              <h2 className="section-title mb-5">{ui.sections.summary}</h2>
+              <p className="text-[17px] leading-relaxed text-slate-700">{summary}</p>
               <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {differentials.map((item) => (
                   <div key={item.label} className="card px-4 py-4">
@@ -119,7 +123,7 @@ export default function Home() {
             </section>
 
             <section id="projetos" className="scroll-mt-8">
-              <h2 className="section-title mb-5">Projetos</h2>
+              <h2 className="section-title mb-5">{ui.sections.projects}</h2>
               <div className="space-y-5">
                 {projects.map((project) => (
                   <article key={project.slug} className="card p-6 md:p-8">
@@ -167,10 +171,10 @@ export default function Home() {
                         ))}
                       </div>
                       <Link
-                        href={`/projetos/${project.slug}`}
+                        href={localePath(lang, `/projetos/${project.slug}`)}
                         className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-accent hover:text-blue-800"
                       >
-                        Detalhes técnicos
+                        {ui.technicalDetails}
                         <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                       </Link>
                     </div>
@@ -180,7 +184,7 @@ export default function Home() {
             </section>
 
             <section id="experiencia" className="scroll-mt-8">
-              <h2 className="section-title mb-6">Experiência profissional</h2>
+              <h2 className="section-title mb-6">{ui.sections.experience}</h2>
               <ol className="relative space-y-10 border-l border-slate-200 pl-6">
                 {experiences.map((experience) => (
                   <li key={experience.company} className="relative">
@@ -207,7 +211,7 @@ export default function Home() {
           {/* Sidebar */}
           <aside className="space-y-6 lg:col-span-4">
             <div className="card p-6">
-              <h2 className="section-title mb-4">Contato</h2>
+              <h2 className="section-title mb-4">{ui.sections.contact}</h2>
               <ul className="space-y-3 text-sm">
                 <li>
                   <a href={`mailto:${profile.email}`} className="flex items-center gap-3 text-slate-700 hover:text-accent">
@@ -231,12 +235,12 @@ export default function Home() {
                 </li>
               </ul>
               <p className="mt-4 text-xs leading-relaxed text-slate-500">
-                Canal preferencial: WhatsApp. Ligações podem não ser atendidas devido ao volume de spam.
+                {ui.preferredChannel}
               </p>
             </div>
 
             <div id="competencias" className="card scroll-mt-8 p-6">
-              <h2 className="section-title mb-5">Competências</h2>
+              <h2 className="section-title mb-5">{ui.sections.skills}</h2>
               <div className="space-y-5">
                 {skills.map((group) => (
                   <div key={group.title}>
@@ -252,7 +256,7 @@ export default function Home() {
             </div>
 
             <div className="card p-6">
-              <h2 className="section-title mb-4">Idiomas</h2>
+              <h2 className="section-title mb-4">{ui.sections.languages}</h2>
               <ul className="space-y-2 text-sm">
                 {languages.map((language) => (
                   <li key={language.name} className="flex justify-between">
@@ -269,8 +273,8 @@ export default function Home() {
           <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-6 py-8 text-sm text-slate-500 sm:flex-row sm:justify-between">
             <p>© {new Date().getFullYear()} {profile.name}</p>
             <div className="flex items-center gap-4">
-              <Link href="/links" className="hover:text-ink">Contato e redes</Link>
-              <a href="/nereu-vieira-jr.vcf" download className="hover:text-ink">Salvar contato (vCard)</a>
+              <Link href={localePath(lang, "/links")} className="hover:text-ink">{ui.footerContact}</Link>
+              <a href="/nereu-vieira-jr.vcf" download className="hover:text-ink">{ui.footerVcard}</a>
             </div>
           </div>
         </footer>
@@ -282,32 +286,33 @@ export default function Home() {
 /* ================================================================
    Dedicated A4 layout — rendered only when printing / saving PDF
    ================================================================ */
-function PrintResume() {
+function PrintResume({ content }: { content: Content }) {
+  const { role, location, summary, skills, projects, experiences, languages, ui } = content;
   return (
     <div id="print-resume" className="hidden text-black">
       <header className="flex items-start justify-between gap-6 border-b-2 border-black pb-3">
         <div>
           <h1 className="text-[22pt] font-bold leading-none tracking-tight">{profile.name}</h1>
-          <p className="mt-1.5 text-[11pt] font-semibold text-[#1d4ed8]">{profile.role}</p>
+          <p className="mt-1.5 text-[11pt] font-semibold text-[#1d4ed8]">{role}</p>
         </div>
         <div className="flex items-start gap-3">
           <div className="whitespace-nowrap text-right text-[8.5pt] leading-snug">
-            <p>{profile.location}</p>
-            <p>{profile.phoneDisplay} (WhatsApp)</p>
+            <p>{location}</p>
+            <p>{profile.phoneDisplay} {ui.print.whatsappSuffix}</p>
             <p>{profile.email}</p>
             <p>{displayUrl(profile.linkedin)}</p>
             <p>{displayUrl(profile.github)}</p>
             <p className="font-semibold">{displayUrl(profile.website)}</p>
           </div>
-          <Image src="/qr-website.png" width={150} height={150} alt="QR Code do currículo online" className="h-[17mm] w-[17mm]" />
+          <Image src="/qr-website.png" width={150} height={150} alt={ui.print.qrAlt} className="h-[17mm] w-[17mm]" />
         </div>
       </header>
 
-      <PrintSection title="Resumo profissional">
-        <p className="text-justify">{professionalSummary}</p>
+      <PrintSection title={ui.sections.summary}>
+        <p className="text-justify">{summary}</p>
       </PrintSection>
 
-      <PrintSection title="Competências">
+      <PrintSection title={ui.sections.skills}>
         <div className="space-y-0.5">
           {skills.map((group) => (
             <p key={group.title}>
@@ -317,7 +322,7 @@ function PrintResume() {
         </div>
       </PrintSection>
 
-      <PrintSection title="Projetos">
+      <PrintSection title={ui.sections.projects}>
         <div className="space-y-2.5">
           {projects.map((project) => (
             <div key={project.slug} className="print-avoid-break">
@@ -336,13 +341,13 @@ function PrintResume() {
               <ul className="mt-0.5 list-disc pl-4">
                 {project.printHighlights.map((item) => <li key={item}>{item}</li>)}
               </ul>
-              <p className="mt-0.5 text-[8.5pt] text-[#334155]"><strong>Stack:</strong> {project.stack.join(" · ")}</p>
+              <p className="mt-0.5 text-[8.5pt] text-[#334155]"><strong>{ui.print.stack}:</strong> {project.stack.join(" · ")}</p>
             </div>
           ))}
         </div>
       </PrintSection>
 
-      <PrintSection title="Experiência profissional" keepTogether>
+      <PrintSection title={ui.sections.experience} keepTogether>
         <div className="space-y-2.5">
           {experiences.map((experience) => (
             <div key={experience.company} className="print-avoid-break">
@@ -360,7 +365,7 @@ function PrintResume() {
         </div>
       </PrintSection>
 
-      <PrintSection title="Idiomas">
+      <PrintSection title={ui.sections.languages}>
         <p>
           {languages.map((language) => `${language.name}: ${language.level}`).join("  ·  ")}
         </p>

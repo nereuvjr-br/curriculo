@@ -19,7 +19,9 @@ function getSnapshot() {
   return window.localStorage.getItem(CONSENT_KEY);
 }
 
-export function AnalyticsConsent() {
+type ConsentText = { text: string; accept: string; decline: string; label: string };
+
+export function AnalyticsConsent({ text }: { text: ConsentText }) {
   const consent = useSyncExternalStore(subscribe, getSnapshot, () => "loading");
 
   function choose(value: "accepted" | "declined") {
@@ -38,13 +40,11 @@ export function AnalyticsConsent() {
         </>
       )}
       {consent === null && (
-        <aside className="no-print fixed inset-x-4 bottom-4 z-50 mx-auto max-w-2xl rounded-xl border border-slate-200 bg-white p-4 shadow-lg" aria-label="Preferências de privacidade">
-          <p className="text-sm text-slate-600">
-            Este site usa Google Analytics para entender visitas e melhorar a experiência. Você pode aceitar ou continuar sem métricas.
-          </p>
+        <aside className="no-print fixed inset-x-4 bottom-4 z-50 mx-auto max-w-2xl rounded-xl border border-slate-200 bg-white p-4 shadow-lg" aria-label={text.label}>
+          <p className="text-sm text-slate-600">{text.text}</p>
           <div className="mt-3 flex gap-3">
-            <button type="button" onClick={() => choose("accepted")} className="rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">Aceitar</button>
-            <button type="button" onClick={() => choose("declined")} className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:border-slate-300">Recusar</button>
+            <button type="button" onClick={() => choose("accepted")} className="rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">{text.accept}</button>
+            <button type="button" onClick={() => choose("declined")} className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:border-slate-300">{text.decline}</button>
           </div>
         </aside>
       )}

@@ -2,31 +2,40 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Globe } from "lucide-react";
-import { profile, projects } from "../../data";
+import { profile } from "../../../data";
+import { getContent, hasLocale, languageAlternates, localePath } from "../../../i18n";
+import { LanguageSwitcher } from "../../../language-switcher";
 
-type Params = { slug: string };
+type Params = { lang: string; slug: string };
 
 export const dynamicParams = false;
 
-export function generateStaticParams(): Params[] {
-  return projects.map((project) => ({ slug: project.slug }));
+export function generateStaticParams({ params }: { params: { lang: string } }): { slug: string }[] {
+  if (!hasLocale(params.lang)) return [];
+  return getContent(params.lang).projects.map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
-  const { slug } = await params;
+  const { lang, slug } = await params;
+  if (!hasLocale(lang)) return {};
+  const { projects, meta } = getContent(lang);
   const project = projects.find((item) => item.slug === slug);
   if (!project) return {};
-  const title = `${project.name} — Projeto | ${profile.name}`;
+  const title = `${project.name} — ${meta.projectTitleSuffix} | ${profile.name}`;
+  const path = `/projetos/${project.slug}`;
   return {
     title,
     description: project.tagline,
-    alternates: { canonical: `/projetos/${project.slug}` },
-    openGraph: { title, description: project.tagline, url: `/projetos/${project.slug}` },
+    alternates: { canonical: localePath(lang, path), languages: languageAlternates(path) },
+    openGraph: { title, description: project.tagline, url: localePath(lang, path) },
   };
 }
 
 export default async function ProjectPage({ params }: { params: Promise<Params> }) {
-  const { slug } = await params;
+  const { lang, slug } = await params;
+  if (!hasLocale(lang)) notFound();
+  const { projects, ui } = getContent(lang);
+  const t = ui.project;
   const index = projects.findIndex((item) => item.slug === slug);
   if (index === -1) notFound();
   const project = projects[index];
@@ -36,10 +45,13 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
     <main className="min-h-screen">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto max-w-5xl px-6 py-10 md:py-14">
-          <Link href="/#projetos" className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-ink">
-            <ArrowLeft size={16} aria-hidden="true" /> Voltar ao currículo
-          </Link>
-          <p className="mt-10 text-xs font-bold uppercase tracking-[0.16em] text-slate-500">Projeto</p>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <Link href={`${localePath(lang)}#projetos`} className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-ink">
+              <ArrowLeft size={16} aria-hidden="true" /> {t.back}
+            </Link>
+            <LanguageSwitcher locale={lang} path={`/projetos/${project.slug}`} label={ui.languageLabel} />
+          </div>
+          <p className="mt-10 text-xs font-bold uppercase tracking-[0.16em] text-slate-500">{t.eyebrow}</p>
           <div className="mt-2 flex flex-wrap items-center gap-3">
             <h1 className="text-4xl font-semibold text-ink md:text-5xl">{project.name}</h1>
             {project.status && (
@@ -70,7 +82,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
       <div className="mx-auto max-w-5xl space-y-14 px-6 py-12">
         <section aria-labelledby="destaques">
-          <h2 id="destaques" className="section-title mb-5">Principais entregas</h2>
+          <h2 id="destaques" className="section-title mb-5">{t.highlights}</h2>
           <ul className="grid gap-x-8 gap-y-3 md:grid-cols-2">
             {project.highlights.map((item) => (
               <li key={item} className="flex gap-2.5 leading-relaxed text-slate-700">
@@ -82,7 +94,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         </section>
 
         <section aria-labelledby="stack">
-          <h2 id="stack" className="section-title mb-5">Tecnologias</h2>
+          <h2 id="stack" className="section-title mb-5">{t.technologies}</h2>
           <div className="flex flex-wrap gap-2">
             {project.stack.map((tech) => (
               <span key={tech} className="chip text-sm">{tech}</span>
@@ -91,7 +103,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         </section>
 
         <section aria-labelledby="detalhes">
-          <h2 id="detalhes" className="section-title mb-5">Detalhes técnicos</h2>
+          <h2 id="detalhes" className="section-title mb-5">{t.details}</h2>
           <div className="grid gap-5 md:grid-cols-2">
             {project.sections.map((section, i) => (
               <article key={section.title} className="card p-6">
@@ -115,12 +127,12 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         <footer className="flex flex-col gap-4 border-t border-slate-200 pt-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-slate-500">
             {project.links
-              ? "Projeto em produção e disponível publicamente."
-              : "Projeto interno, sem acesso público. Detalhes adicionais podem ser apresentados em entrevista."}
+              ? t.publicNote
+              : t.internalNote}
           </p>
           {next.slug !== project.slug && (
-            <Link href={`/projetos/${next.slug}`} className="group inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-blue-800">
-              Próximo: {next.name}
+            <Link href={localePath(lang, `/projetos/${next.slug}`)} className="group inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-blue-800">
+              {t.next}: {next.name}
               <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
           )}

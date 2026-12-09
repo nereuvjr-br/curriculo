@@ -2,19 +2,25 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowUpRight, Download, FileText, FolderKanban, Mail, MapPin, MessageCircle } from "lucide-react";
-import { profile } from "../data";
-import { GitHubIcon, LinkedInIcon } from "../icons";
+import { notFound } from "next/navigation";
+import { profile } from "../../data";
+import { getContent, hasLocale, languageAlternates, localePath, type Locale, type Content } from "../../i18n";
+import { GitHubIcon, LinkedInIcon } from "../../icons";
+import { LanguageSwitcher } from "../../language-switcher";
 
-export const metadata: Metadata = {
-  title: "Links | Nereu Vieira Jr.",
-  description: "Contato, currículo, projetos e redes profissionais de Nereu Vieira Jr.",
-  alternates: { canonical: "/links" },
-  openGraph: {
-    url: "/links",
-    title: "Links | Nereu Vieira Jr.",
-    description: "Contato, currículo, projetos e redes profissionais de Nereu Vieira Jr.",
-  },
-};
+type Props = { params: Promise<{ lang: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { lang } = await params;
+  if (!hasLocale(lang)) return {};
+  const { meta } = getContent(lang);
+  return {
+    title: meta.linksTitle,
+    description: meta.linksDescription,
+    alternates: { canonical: localePath(lang, "/links"), languages: languageAlternates("/links") },
+    openGraph: { url: localePath(lang, "/links"), title: meta.linksTitle, description: meta.linksDescription },
+  };
+}
 
 type LinkItem = {
   title: string;
@@ -26,68 +32,78 @@ type LinkItem = {
   primary?: boolean;
 };
 
-const links: LinkItem[] = [
+function buildLinks(lang: Locale, t: Content["ui"]["links"]): LinkItem[] {
+  return [
   {
     title: "WhatsApp",
-    description: "Canal preferencial de contato",
+    description: t.whatsapp,
     href: profile.whatsapp,
     icon: <MessageCircle size={20} />,
     external: true,
     primary: true,
   },
   {
-    title: "Currículo",
-    description: "Experiência, competências e versão em PDF",
-    href: "/",
+    title: t.resume,
+    description: t.resumeDescription,
+    href: localePath(lang),
     icon: <FileText size={20} />,
   },
   {
-    title: "Projetos",
-    description: "Site Koerner, Intimação Digital, IntraCart e DocNexus",
-    href: "/#projetos",
+    title: t.projects,
+    description: t.projectsDescription,
+    href: `${localePath(lang)}#projetos`,
     icon: <FolderKanban size={20} />,
   },
   {
     title: "LinkedIn",
-    description: "Perfil profissional",
+    description: t.linkedinDescription,
     href: profile.linkedin,
     icon: <LinkedInIcon size={20} />,
     external: true,
   },
   {
     title: "GitHub",
-    description: "Código e repositórios públicos",
+    description: t.githubDescription,
     href: profile.github,
     icon: <GitHubIcon size={20} />,
     external: true,
   },
   {
-    title: "E-mail",
+    title: t.email,
     description: profile.email,
     href: `mailto:${profile.email}`,
     icon: <Mail size={20} />,
   },
   {
-    title: "Salvar contato",
-    description: "Baixar cartão de visita (vCard)",
+    title: t.saveContact,
+    description: t.saveContactDescription,
     href: "/nereu-vieira-jr.vcf",
     icon: <Download size={20} />,
     download: true,
   },
 ];
+}
 
-export default function LinksPage() {
+export default async function LinksPage({ params }: Props) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  const { role, location, ui } = getContent(lang);
+  const links = buildLinks(lang, ui.links);
+
   return (
     <main className="flex min-h-screen flex-col items-center px-5 py-14">
       <div className="w-full max-w-md animate-reveal">
+        <div className="mb-10 flex justify-center">
+          <LanguageSwitcher locale={lang} path="/links" label={ui.languageLabel} />
+        </div>
         <div className="flex flex-col items-center text-center">
           <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-ink text-2xl font-semibold tracking-tight text-white">
             NJ
           </div>
           <h1 className="mt-5 text-2xl font-semibold text-ink">{profile.name}</h1>
-          <p className="mt-1 text-sm font-medium text-accent">{profile.role}</p>
+          <p className="mt-1 text-sm font-medium text-accent">{role}</p>
           <p className="mt-2 flex items-center gap-1.5 text-sm text-slate-500">
-            <MapPin size={14} aria-hidden="true" /> {profile.location}
+            <MapPin size={14} aria-hidden="true" /> {location}
           </p>
         </div>
 
@@ -149,7 +165,7 @@ export default function LinksPage() {
             src="/qr-links-blue.png"
             width={150}
             height={150}
-            alt="QR Code desta página"
+            alt={ui.links.qrAlt}
             className="h-20 w-20 rounded-lg border border-slate-200 bg-white p-1"
           />
           <p className="text-xs text-slate-400">nereujr.com.br/links</p>
