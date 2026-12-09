@@ -12,7 +12,7 @@ const pt: Content = {
   },
   role: "Especialista em TI · Suporte N3 e Desenvolvedor Full Stack",
   jobTitle: "Especialista em TI e Desenvolvedor Full Stack",
-  location: "Campina Grande, PB",
+  location: "Campina Grande, PB, Brasil",
   summary:
     "Especialista em TI e Desenvolvedor Full Stack com mais de 10 anos de experiência em suporte N3, infraestrutura e redes de ambientes críticos. Atualmente projeta e desenvolve sistemas para cartório — o site institucional, a intranet IntraCart, a plataforma de Intimação Digital de protesto e o DocNexus, de gestão de atos — com foco em segurança, trilha de auditoria, conformidade com os Provimentos do CNJ e continuidade operacional. Combina a vivência em operação de infraestrutura com arquitetura de software, APIs, automação e integrações.",
   differentials: [
