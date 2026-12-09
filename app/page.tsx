@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Globe, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import {
   differentials,
   experiences,
@@ -136,6 +136,22 @@ export default function Home() {
                     </div>
                     <p className="mt-4 font-medium text-slate-800">{project.tagline}</p>
                     <p className="mt-2 text-sm leading-relaxed text-slate-600">{project.context}</p>
+                    {project.links && (
+                      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+                        {project.links.map((link) => (
+                          <a
+                            key={link.href}
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-blue-800"
+                          >
+                            <Globe size={15} aria-hidden="true" /> {link.label}
+                            <ArrowUpRight size={14} aria-hidden="true" />
+                          </a>
+                        ))}
+                      </div>
+                    )}
                     <ul className="mt-5 grid gap-x-6 gap-y-2.5 md:grid-cols-2">
                       {project.highlights.map((highlight) => (
                         <li key={highlight} className="flex gap-2.5 text-sm leading-relaxed text-slate-600">
@@ -311,7 +327,12 @@ function PrintResume() {
                 </h3>
                 {project.status && <span className="shrink-0 text-[8.5pt] font-semibold">{project.status}</span>}
               </div>
-              <p className="italic text-[#334155]">{project.tagline}</p>
+              <p className="italic text-[#334155]">
+                {project.tagline}
+                {project.links && (
+                  <span className="not-italic font-semibold text-black"> {project.links.map((link) => link.label).join(" · ")}</span>
+                )}
+              </p>
               <ul className="mt-0.5 list-disc pl-4">
                 {project.printHighlights.map((item) => <li key={item}>{item}</li>)}
               </ul>

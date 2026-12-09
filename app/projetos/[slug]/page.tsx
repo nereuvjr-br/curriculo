@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Globe } from "lucide-react";
 import { profile, projects } from "../../data";
 
 type Params = { slug: string };
@@ -49,6 +49,22 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           <p className="mt-2 font-medium text-accent">{project.role}</p>
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-slate-700">{project.tagline}</p>
           <p className="mt-3 max-w-3xl leading-relaxed text-slate-600">{project.context}</p>
+          {project.links && (
+            <div className="mt-6 flex flex-wrap gap-3">
+              {project.links.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
+                >
+                  <Globe size={16} aria-hidden="true" /> {link.label}
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       </header>
 
@@ -98,7 +114,9 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
         <footer className="flex flex-col gap-4 border-t border-slate-200 pt-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-slate-500">
-            Projeto interno, sem acesso público. Detalhes adicionais podem ser apresentados em entrevista.
+            {project.links
+              ? "Projeto em produção e disponível publicamente."
+              : "Projeto interno, sem acesso público. Detalhes adicionais podem ser apresentados em entrevista."}
           </p>
           {next.slug !== project.slug && (
             <Link href={`/projetos/${next.slug}`} className="group inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-blue-800">

@@ -13,12 +13,12 @@ export const profile = {
 } as const;
 
 export const professionalSummary =
-  "Especialista em TI e Desenvolvedor Full Stack com mais de 10 anos de experiência em suporte N3, infraestrutura e redes de ambientes críticos. Atualmente projeta e desenvolve sistemas para cartório — a intranet IntraCart, a plataforma de Intimação Digital de protesto e o DocNexus, de gestão de atos — com foco em segurança, trilha de auditoria, conformidade com os Provimentos do CNJ e continuidade operacional. Combina a vivência em operação de infraestrutura com arquitetura de software, APIs, automação e integrações.";
+  "Especialista em TI e Desenvolvedor Full Stack com mais de 10 anos de experiência em suporte N3, infraestrutura e redes de ambientes críticos. Atualmente projeta e desenvolve sistemas para cartório — o site institucional, a intranet IntraCart, a plataforma de Intimação Digital de protesto e o DocNexus, de gestão de atos — com foco em segurança, trilha de auditoria, conformidade com os Provimentos do CNJ e continuidade operacional. Combina a vivência em operação de infraestrutura com arquitetura de software, APIs, automação e integrações.";
 
 export const differentials = [
   { label: "Experiência", value: "10+ anos" },
   { label: "Suporte", value: "N3 · 24/7" },
-  { label: "Sistemas para cartório", value: "3 projetos" },
+  { label: "Sistemas para cartório", value: "4 projetos" },
   { label: "Stack principal", value: "Python · Next.js" },
 ] as const;
 
@@ -57,6 +57,8 @@ export type Project = {
   context: string;
   role: string;
   status?: string;
+  /** Endereços públicos que podem ser divulgados; ausente em projetos internos. */
+  links?: readonly { label: string; href: string }[];
   stack: readonly string[];
   highlights: readonly string[];
   printHighlights: readonly string[];
@@ -147,13 +149,14 @@ export const projects: readonly Project[] = [
     context:
       "Sistema para o tabelionato de protesto que substitui a entrega física da intimação por um aviso digital com link, validação do devedor e registro de ciência, mantendo a via física como alternativa. Desenvolvido com base na Lei 9.492/1997 e nos Provimentos 149/2023 e 186/2024 do CNJ.",
     role: "Arquiteto e Desenvolvedor Full Stack",
-    status: "Em desenvolvimento",
+    status: "Em produção",
+    links: [{ label: "documentos.koerner.com.br", href: "https://documentos.koerner.com.br" }],
     stack: ["Python", "FastAPI", "PostgreSQL", "Alembic", "MinIO", "Next.js", "React", "TypeScript", "Docker Compose", "WhatsApp Cloud API", "WAHA", "Cloudflare Turnstile"],
     highlights: [
       "Arquitetura em serviços: API da equipe, porta do portal, worker com fila no PostgreSQL e pontes isoladas para integrações externas.",
       "Leitura automática do lote de intimações em PDF, com conferência de custas, linha digitável do boleto, protocolo e AR.",
       "Recorte por protocolo da intimação, do boleto e do AR, armazenados cifrados (MultiFernet).",
-      "Portal do devedor independente em Next.js, com sessão em cookie HttpOnly e validação por CPF/CNPJ e data de nascimento.",
+      "Portal público do devedor (documentos.koerner.com.br) independente em Next.js, com sessão em cookie HttpOnly e validação por CPF/CNPJ e data de nascimento.",
       "Comunicação com o portal assinada por HMAC-SHA256, com nonce, limites por IP e bloqueio após tentativas.",
       "Ciência com regra de 24 horas, comprovante em PDF e trilha de auditoria encadeada por hash.",
       "Envio por WhatsApp (WAHA e API oficial da Meta) com eventos de entrega e leitura.",
@@ -208,6 +211,71 @@ export const projects: readonly Project[] = [
           "Testes automatizados com pytest e node --test.",
           "Testes de conformidade do contrato OpenAPI da porta do portal.",
           "Roteiro de validação ponta a ponta do fluxo completo da intimação.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "site-koerner",
+    name: "Site Koerner Tabelionato",
+    tagline:
+      "Site institucional do Koerner Tabelionato de Notas e Protesto, com serviços, e-Notariado, verificação de documentos, editais e painel administrativo.",
+    context:
+      "Reconstrução em Next.js do site do cartório (antes em Framer), com todo o conteúdo editável pela equipe sem depender de código, SEO regional estruturado e adequação à LGPD. Também é a porta de entrada da Intimação Digital, com orientações e alerta contra golpes.",
+    role: "Desenvolvedor Full Stack",
+    status: "Em produção",
+    links: [{ label: "koerner.com.br", href: "https://www.koerner.com.br" }],
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Supabase", "PostgreSQL (RLS)", "Zod", "Motion", "pdf-lib", "Docker", "Cloudflare Tunnel"],
+    highlights: [
+      "Páginas próprias para 14 atos notariais e 4 serviços de protesto, cada um com checklist ou formulário em PDF.",
+      "Central com os checklists em PDF dos 53 atos notariais, agrupados por categoria e com busca.",
+      "Painel administrativo com login para editar serviços, checklists, editais, menus, aviso de privacidade e banner de cookies.",
+      "Gestão dos formulários do site (contato, ouvidoria, LGPD, trabalhe conosco) com registro de quem viu e arquivou.",
+      "API de envios com chaves pessoais por usuário, guardadas apenas como hash e revogáveis a qualquer momento.",
+      "Conteúdo no Supabase com fallback automático para Markdown local: o site continua no ar mesmo sem o banco.",
+      "SEO estruturado com Open Graph dinâmico, JSON-LD (LegalService, BreadcrumbList, FAQPage) e palavras-chave regionais.",
+      "Página do e-Notariado, verificação pública de documentos e editais publicados pelo próprio cartório.",
+    ],
+    printHighlights: [
+      "Site institucional em Next.js 16 + Supabase, com serviços de Notas e Protesto, e-Notariado e editais.",
+      "Painel administrativo para todo o conteúdo, formulários recebidos e chaves de API por usuário.",
+      "Fallback para Markdown local, Row Level Security e SEO estruturado com JSON-LD.",
+    ],
+    sections: [
+      {
+        title: "Site público",
+        items: [
+          "14 atos notariais e 4 serviços de protesto com página própria, cada um com checklist ou formulário em PDF para baixar.",
+          "Central de checklists dos 53 atos notariais, com busca e agrupamento por categoria.",
+          "e-Notariado com passo a passo e FAQ, verificação pública de documentos, editais e páginas institucionais e de conformidade.",
+          "Formulários de contato, ouvidoria, encarregado de dados (LGPD) e trabalhe conosco, com upload de currículo em área privada.",
+        ],
+      },
+      {
+        title: "Painel administrativo",
+        items: [
+          "Login da equipe por Supabase Auth, sem cadastro público, com rotas protegidas no servidor.",
+          "Edição de serviços, checklists, editais, menus, aviso de privacidade e texto do banner de cookies, com upload dos PDFs.",
+          "Caixa de envios dos formulários com detalhes, marcação de visto e arquivamento registrando quem e quando.",
+          "Escolha do chat de atendimento do site sem novo deploy.",
+        ],
+      },
+      {
+        title: "Dados e segurança",
+        items: [
+          "Supabase (PostgreSQL, Auth e Storage) com controle de acesso por Row Level Security e validação com Zod.",
+          "API somente leitura de envios autenticada por chave pessoal (armazenada como hash) ou chave de automação.",
+          "Chaves de integração nunca reexibidas depois de salvas e chamadas externas feitas apenas pelo servidor.",
+          "Conteúdo com fallback automático para Markdown local quando o banco está indisponível.",
+        ],
+      },
+      {
+        title: "SEO e operação",
+        items: [
+          "Metadados, canonical e Open Graph gerados de forma consistente, com imagem OG dinâmica.",
+          "JSON-LD LegalService, BreadcrumbList e FAQPage, sitemap com rotas dinâmicas e palavras-chave dos municípios atendidos.",
+          "Analytics e chat carregados só em produção, para não poluir dados com ambientes de demonstração.",
+          "Deploy em Docker publicado por túnel Cloudflare, compatível também com Vercel.",
         ],
       },
     ],

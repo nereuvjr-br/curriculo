@@ -20,10 +20,11 @@ O projeto apresenta experiência profissional em infraestrutura, redes, suporte 
 
 ## Projetos
 
-Projetos internos, sem acesso público — o site descreve escopo, arquitetura e entregas técnicas de cada um:
+O site descreve escopo, arquitetura e entregas técnicas de cada projeto:
 
 - **IntraCart** — intranet corporativa de cartório (em produção): assinatura eletrônica, auditoria imutável, treinamentos, tarefas, monitor do DJE e login único.
-- **Intimação Digital de Protesto** — aviso por WhatsApp, portal do devedor com validação e registro de ciência rastreável.
+- **Intimação Digital de Protesto** — aviso por WhatsApp, portal do devedor com validação e registro de ciência rastreável (em produção, [documentos.koerner.com.br](https://documentos.koerner.com.br)).
+- **Site Koerner Tabelionato** — site institucional com serviços, e-Notariado, editais e painel administrativo (em produção, [koerner.com.br](https://www.koerner.com.br)).
 - **DocNexus** — gestão modular de atos cartorários, com fluxos configuráveis, dossiê documental e trilha auditável.
 
 ## Funcionalidades do portfólio
@@ -77,6 +78,7 @@ npm run start  # servidor de produção
 | `/links` | Contatos e links profissionais |
 | `/projetos/intracart` | Detalhes técnicos do IntraCart |
 | `/projetos/intimacao-digital` | Detalhes técnicos da Intimação Digital |
+| `/projetos/site-koerner` | Detalhes técnicos do site Koerner |
 | `/projetos/docnexus` | Detalhes técnicos do DocNexus |
 | `/sitemap.xml` | Sitemap gerado pelo Next.js |
 | `/robots.txt` | Regras para mecanismos de busca |

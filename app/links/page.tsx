@@ -43,7 +43,7 @@ const links: LinkItem[] = [
   },
   {
     title: "Projetos",
-    description: "IntraCart, Intimação Digital e DocNexus",
+    description: "Site Koerner, Intimação Digital, IntraCart e DocNexus",
     href: "/#projetos",
     icon: <FolderKanban size={20} />,
   },
