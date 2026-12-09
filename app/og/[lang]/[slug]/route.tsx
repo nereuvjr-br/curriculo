@@ -17,7 +17,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ lan
   return renderCard({
     eyebrow: [content.meta.projectTitleSuffix, project.status].filter(Boolean).join(" · "),
     title: project.name,
-    subtitle: clip(project.tagline, 120),
+    subtitle: clip(project.tagline, 96),
     footer: `${profile.name} — ${project.role}`,
   });
 }

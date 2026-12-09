@@ -9,6 +9,7 @@ import { absoluteUrl, ids, jsonLd, pageMetadata, personNode, websiteNode } from 
 import { GitHubIcon, LinkedInIcon } from "../icons";
 import { LanguageSwitcher } from "../language-switcher";
 import { PrintButton } from "../print-button";
+import { Wordmark } from "../brand";
 
 const displayUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
@@ -56,13 +57,12 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <div className="mx-auto max-w-6xl px-6 py-10 md:py-14">
             <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
               <div className="flex items-start gap-5">
-                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-ink text-xl font-semibold tracking-tight text-white md:h-20 md:w-20 md:text-2xl">
-                  NJ
-                </div>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/logo.svg" alt="" width={144} height={108} className="h-14 w-auto shrink-0 md:h-[76px]" />
                 <div>
                   <h1>
-                    <span className="block text-3xl font-semibold text-ink md:text-5xl">{profile.name}</span>
-                    <span className="sr-only"> — </span>
+                    <span className="sr-only">{profile.name} — </span>
+                    <Wordmark className="h-7 text-ink sm:h-9 md:h-11" />
                     <span className="mt-2 block text-base font-medium text-accent md:text-lg">{role}</span>
                   </h1>
                   <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500">

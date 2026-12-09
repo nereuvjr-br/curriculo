@@ -8,6 +8,7 @@ import { getContent, hasLocale, localeInfo, localePath, type Locale, type Conten
 import { absoluteUrl, breadcrumbNode, ids, jsonLd, pageMetadata, personNode, websiteNode } from "../../i18n/seo";
 import { GitHubIcon, LinkedInIcon } from "../../icons";
 import { LanguageSwitcher } from "../../language-switcher";
+import { Wordmark } from "../../brand";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -127,10 +128,12 @@ export default async function LinksPage({ params }: Props) {
           <LanguageSwitcher locale={lang} path="/links" label={ui.languageLabel} />
         </div>
         <div className="flex flex-col items-center text-center">
-          <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-ink text-2xl font-semibold tracking-tight text-white">
-            NJ
-          </div>
-          <h1 className="mt-5 text-2xl font-semibold text-ink">{profile.name}</h1>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.svg" alt="" width={144} height={108} className="h-20 w-auto" />
+          <h1 className="mt-5 text-ink">
+            <span className="sr-only">{profile.name}</span>
+            <Wordmark className="h-7" />
+          </h1>
           <p className="mt-1 text-sm font-medium text-accent">{role}</p>
           <p className="mt-2 flex items-center gap-1.5 text-sm text-slate-500">
             <MapPin size={14} aria-hidden="true" /> {location}

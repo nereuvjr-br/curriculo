@@ -17,5 +17,6 @@ export async function GET(_request: Request, { params }: { params: Promise<{ lan
     title: profile.name,
     subtitle: content.jobTitle,
     footer: content.location,
+    wordmark: true,
   });
 }

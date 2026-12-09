@@ -37,6 +37,7 @@ O site descreve escopo, arquitetura e entregas técnicas de cada projeto:
 - Download de contato em formato vCard.
 - SEO por página e por idioma: título e descrição próprios, canonical, `hreflang`, Open Graph e Twitter completos (helper `pageMetadata` em `app/i18n/seo.ts`).
 - Imagens de compartilhamento geradas por idioma e por projeto em `/og/<idioma>` e `/og/<idioma>/<projeto>`.
+- Logo em `public/logo.svg` e `app/logo.ts` (símbolo, ícone e versão simplificada para favicon), usado no cabeçalho, nos ícones e nas imagens de compartilhamento.
 - Dados estruturados (JSON-LD em `@graph`): `WebSite`, `ProfilePage` + `Person`, `ContactPage`, projetos e `BreadcrumbList`.
 - Sitemap com as versões de cada idioma e data de atualização (`contentUpdatedAt` em `app/data.ts`), robots.txt, manifest e ícones.
 - Google Analytics carregado somente após consentimento.

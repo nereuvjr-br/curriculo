@@ -1,15 +1,13 @@
 import { ImageResponse } from "next/og";
+import { logoTileSvg, svgDataUri } from "./logo";
 
 export const size = { width: 512, height: 512 };
 export const contentType = "image/png";
 
 export default function Icon() {
   return new ImageResponse(
-    (
-      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#0b1324", color: "#fff", fontSize: 220, fontWeight: 700, borderRadius: 96 }}>
-        NJ
-      </div>
-    ),
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={svgDataUri(logoTileSvg)} width={512} height={512} alt="" />,
     size,
   );
 }
